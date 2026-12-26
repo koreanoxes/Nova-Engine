@@ -1,0 +1,970 @@
+{
+ "version": "1.1.0",
+ "commit": "3f06754317418286660406bf99994fd501ebadb6",
+ "notes": {
+  "ru": "• Team Test: играйте в свой проект вместе с друзьями из Team Create или в 2-4 окнах на одном компьютере\n• Обновления: редактор сам находит новую версию и ставит её по вашему нажатию\n• Можно вернуться к прежней версии: Settings → Обновления",
+  "en": "• Team Test: play your project with Team Create friends or in 2-4 windows on one computer\n• Updates: the editor finds a new version and installs it when you click\n• You can go back to the previous version: Settings → Updates"
+ },
+ "files": [
+  {
+   "path": "NovaEngine.exe",
+   "sha256": "d910efbad3e1350bb7dc1338e29f23b9216ae60ad2661674f7dbf2d58ccab40b",
+   "size": 5986304
+  },
+  {
+   "path": "NovaPlayer.exe",
+   "sha256": "785d47df235210447441f6cd2aafd18d9bd7195474878909615db8551c99d142",
+   "size": 3222016
+  },
+  {
+   "path": "assets/icons/README.md",
+   "sha256": "f5f48b847a41efb81d8deb154bc6813e667a10a9f2395f77e880c85d5eba7d5e",
+   "size": 1841
+  },
+  {
+   "path": "assets/icons/classes/AlignOrientation.png",
+   "sha256": "c2da43336e2011db84cdaa1c9408cee6b221c0f224a4f9b856cac6b46c4f0218",
+   "size": 613
+  },
+  {
+   "path": "assets/icons/classes/AlignPosition.png",
+   "sha256": "e2841b7280f87ff7e30d0221e2fa9aef5b1b0e76f8dedad4bdffe795329d8e34",
+   "size": 515
+  },
+  {
+   "path": "assets/icons/classes/AngularVelocity.png",
+   "sha256": "589543ef0590656b369065e8cb79576ea55840f81d3d5f864da0511cadd74a0c",
+   "size": 669
+  },
+  {
+   "path": "assets/icons/classes/Animation.png",
+   "sha256": "950be27c94c6776c8264695c588ac04536bad9e40b5a104afde5ad4cc11a75a3",
+   "size": 334
+  },
+  {
+   "path": "assets/icons/classes/AnimationTrack.png",
+   "sha256": "2867778934ec98bbc471152523a290a7d0a64cc886cac19d6e4654fc83ee8ad5",
+   "size": 721
+  },
+  {
+   "path": "assets/icons/classes/Animator.png",
+   "sha256": "de59dd768b58d9a6f087a9bd27ae60e1cf2ae491a9ef0432b7901f07215a70ea",
+   "size": 629
+  },
+  {
+   "path": "assets/icons/classes/Atmosphere.png",
+   "sha256": "20a2bdf8e4c70618b4ab5dde19da5295820f843da7e22ec8a862f1def9d2059a",
+   "size": 3254
+  },
+  {
+   "path": "assets/icons/classes/Attachment.png",
+   "sha256": "805e6e8cf632c1f3b162d0369889688ad14b467068d2f49e456d6732f0cdd081",
+   "size": 538
+  },
+  {
+   "path": "assets/icons/classes/Backpack.png",
+   "sha256": "56d781983e8e37346b98ce11fea969890311f03fe47e870f7754aac41526762b",
+   "size": 509
+  },
+  {
+   "path": "assets/icons/classes/BallSocketConstraint.png",
+   "sha256": "b0588ce1171fa81ac962e427c892fd1a61337d38e9a924b17b49dbae50be08ed",
+   "size": 1825
+  },
+  {
+   "path": "assets/icons/classes/Beam.png",
+   "sha256": "163bb2bdbbbbaf7dad5a8fb36d1926be49aafca125a72aaf045ae4f85685c66e",
+   "size": 3578
+  },
+  {
+   "path": "assets/icons/classes/BillboardGui.png",
+   "sha256": "950dabb8e6631b04601874095ae55f354eebcc95107fd53d6c69a38025f1fcfb",
+   "size": 1104
+  },
+  {
+   "path": "assets/icons/classes/BindableEvent.png",
+   "sha256": "e0861d92143c0c3b0cbf9b0b88a63ba678e838b404257a693ef865d7026d30f4",
+   "size": 648
+  },
+  {
+   "path": "assets/icons/classes/BindableFunction.png",
+   "sha256": "66ee7b8b10fc6862322e4709dbe7fbc0b53ba600e7d183b2dec14e8a6fb35f6f",
+   "size": 1053
+  },
+  {
+   "path": "assets/icons/classes/BlackAndWhiteEffect.png",
+   "sha256": "1aa22b7b75464c735e7abb6f6baeece92de4a7254ca04b5d8b43e0340fce6bb7",
+   "size": 4256
+  },
+  {
+   "path": "assets/icons/classes/BloomEffect.png",
+   "sha256": "e845e74a3d416600ad1a07ca792ef339b03378ec42be50c7ec1f8720da893d66",
+   "size": 7713
+  },
+  {
+   "path": "assets/icons/classes/BlurEffect.png",
+   "sha256": "b6d70dbf01711663a3fa4d5837562bbfce98fdd96e36c70e63e6410e345eee51",
+   "size": 11280
+  },
+  {
+   "path": "assets/icons/classes/BodyAngularVelocity.png",
+   "sha256": "2aee6701233bbf5ff4495f726719317f27512d28bccc3d43244f08a1d9a5867b",
+   "size": 585
+  },
+  {
+   "path": "assets/icons/classes/BodyForce.png",
+   "sha256": "3b79479aa40d0e2be13a4a4fe828884c609e38f607c94443c62f1fff1f84456e",
+   "size": 533
+  },
+  {
+   "path": "assets/icons/classes/BodyGyro.png",
+   "sha256": "3ddb3b4af7e31d255b6fc5af466c1df601a290b6dcc1a6bf23553ed5410e1dd7",
+   "size": 992
+  },
+  {
+   "path": "assets/icons/classes/BodyPosition.png",
+   "sha256": "3b489da21e2a91b9eac94a2045dc1d5ec077bb1745642bf7e91d84798d54417c",
+   "size": 489
+  },
+  {
+   "path": "assets/icons/classes/BodyVelocity.png",
+   "sha256": "72afb37ec429eb1e953ccd1cf35a647cd070fec7bce814aed631fd1662c6ea49",
+   "size": 453
+  },
+  {
+   "path": "assets/icons/classes/Bone.png",
+   "sha256": "2d64cc608a1b9b33daad99626f11e7283e03cb8cfb4c89295d4af0a36e1c0d6f",
+   "size": 417
+  },
+  {
+   "path": "assets/icons/classes/BoolValue.png",
+   "sha256": "1177238c0736961c858015ff74ca4d88a78366a2267d69b8ab1220427b24d411",
+   "size": 519
+  },
+  {
+   "path": "assets/icons/classes/CRTEffect.png",
+   "sha256": "d58c4672999a71140f649f65fba55ac61af36f7cf302384ddc073835a32ac1cb",
+   "size": 5100
+  },
+  {
+   "path": "assets/icons/classes/Camera.png",
+   "sha256": "df0f0484be77261d1b2326d3a1d2151aa1748546d88980c6819e8ede0466c1c3",
+   "size": 486
+  },
+  {
+   "path": "assets/icons/classes/ChromaticAberrationEffect.png",
+   "sha256": "7bae2ee593e14db8d922c05ec72b371d333e51a0d7a4dcdc0083b847da51bd5c",
+   "size": 2906
+  },
+  {
+   "path": "assets/icons/classes/ClickDetector.png",
+   "sha256": "edee51a543f43733b0f1ec0cf6c5662c2e82d189d21b10f38a37a25fafaa928b",
+   "size": 939
+  },
+  {
+   "path": "assets/icons/classes/ColorCorrectionEffect.png",
+   "sha256": "1010e07c55f45b4668045b305005ddcbcd3651ac1cb1887bd3eea3045b8088f1",
+   "size": 4489
+  },
+  {
+   "path": "assets/icons/classes/DataModel.png",
+   "sha256": "7dcdbcd0d2456cc47ae5f3d48745c3617cc1f4e817001a03cb11748c3bcaa1a0",
+   "size": 2173
+  },
+  {
+   "path": "assets/icons/classes/DataStore.png",
+   "sha256": "9f7b7dafd68d564a5927d7727276c95765bcb9891d522246b20cdedc9727adc2",
+   "size": 1535
+  },
+  {
+   "path": "assets/icons/classes/DataStoreService.png",
+   "sha256": "8d0ac6f6670f95714f3e19f2d5c76fb15dc906370ed9050189e7a86f2c37ecc4",
+   "size": 2201
+  },
+  {
+   "path": "assets/icons/classes/Decal.png",
+   "sha256": "8854e5eb063d57e6b5b9be040ba5d3a54820a6d19d245ba6cef3a88fa8c8f06f",
+   "size": 2020
+  },
+  {
+   "path": "assets/icons/classes/DepthOfFieldEffect.png",
+   "sha256": "1d1598c93d91e31f76a6615f934709380c26f764497be4f83c6cea3bf3a2cefb",
+   "size": 4927
+  },
+  {
+   "path": "assets/icons/classes/DistanceFogEffect.png",
+   "sha256": "cce54fe8a7a96d8ce08ff89c20c01d21e2e2974c8d3dcee7f5b499d67533ecd5",
+   "size": 3360
+  },
+  {
+   "path": "assets/icons/classes/EventService.png",
+   "sha256": "2a3dfff9627f5f75ede26834df538c9bb44fb28f0dd332b963426ba686b2eb63",
+   "size": 458
+  },
+  {
+   "path": "assets/icons/classes/FilmGrainEffect.png",
+   "sha256": "b44b5361ae1a4fb9ca17de04f814121532e2cd9ded3fc3f7d54d085876804caf",
+   "size": 8950
+  },
+  {
+   "path": "assets/icons/classes/Folder.png",
+   "sha256": "665b6a2400bee848b3cdbeff2a42e3f07ecb953f4938d22272ee5c2d3c06ae34",
+   "size": 352
+  },
+  {
+   "path": "assets/icons/classes/Frame.png",
+   "sha256": "951377b8a64db3c5bb64e0aef5166711d80a33116bd05a48666c2e833ff07178",
+   "size": 631
+  },
+  {
+   "path": "assets/icons/classes/GlitchEffect.png",
+   "sha256": "e33c30ae97d8dc979e114bf6408cd29d1fa8872da43646579bde3194b7bcfc0d",
+   "size": 3382
+  },
+  {
+   "path": "assets/icons/classes/GuiService.png",
+   "sha256": "c8a213b1ba7d54858b01bff2998f93273cfbaffb404b22d1670ad0d9756f78b8",
+   "size": 391
+  },
+  {
+   "path": "assets/icons/classes/Highlight.png",
+   "sha256": "7635080dcd67ed3c78f22bb3ba45e6c4013989ad24f2f0095d0bdc96c941ebb7",
+   "size": 587
+  },
+  {
+   "path": "assets/icons/classes/HingeConstraint.png",
+   "sha256": "edc34cd07132b48efb44d640eeeb4664b98abd101cf8f516f5890ff22af2031e",
+   "size": 969
+  },
+  {
+   "path": "assets/icons/classes/Humanoid.png",
+   "sha256": "e01edad409a746cd9784168472a86c7bf0da5be582f2a6a5f4427586d490dd9a",
+   "size": 522
+  },
+  {
+   "path": "assets/icons/classes/ImageButton.png",
+   "sha256": "9657436fcba65b466c308e2eaa8ac42a1fbfc7c7485b12d2681806ba7f7d6f91",
+   "size": 1988
+  },
+  {
+   "path": "assets/icons/classes/ImageLabel.png",
+   "sha256": "10097d88da26dada14cd680b4b3d9ab6d4be43112c54bf9937a85be896808602",
+   "size": 1861
+  },
+  {
+   "path": "assets/icons/classes/IntValue.png",
+   "sha256": "c73455a7eb86922b515b3839429b0d96430a618db7e5b33e4656b4e5169f66b5",
+   "size": 376
+  },
+  {
+   "path": "assets/icons/classes/LightningService.png",
+   "sha256": "623f678fb27051272fb82b68984905e0805af08847a7dbdf863743df6fab68d4",
+   "size": 466
+  },
+  {
+   "path": "assets/icons/classes/LinearVelocity.png",
+   "sha256": "a1290147f552125215903f3ddc3d05697c197561d96c4a5ca6e1a9f39d336820",
+   "size": 357
+  },
+  {
+   "path": "assets/icons/classes/LocalScript.png",
+   "sha256": "fac854ae4782034bd370fb7681ff255d27c9dbe6718e8df20cd86f0b4364122d",
+   "size": 305
+  },
+  {
+   "path": "assets/icons/classes/LocalScriptService.png",
+   "sha256": "9c32e79c5988b5a98b74c359fa4c878d18906df92fcf58b0c966310ad90c96ef",
+   "size": 880
+  },
+  {
+   "path": "assets/icons/classes/LocalStorage.png",
+   "sha256": "b4fc7e934616d5d8cd6cb87b097c9c86cf5cb1bd710077464b5426358ad25374",
+   "size": 311
+  },
+  {
+   "path": "assets/icons/classes/Mesh.png",
+   "sha256": "c1f0b4eb4027dd46c65f2d627c7fa2609aa64c3bfdb1653e4393916447746b5b",
+   "size": 714
+  },
+  {
+   "path": "assets/icons/classes/Model.png",
+   "sha256": "6147f0c5b5e4e29c1b558467fa94d3211939ee0c9876a4f4bb9a75502e28c59a",
+   "size": 346
+  },
+  {
+   "path": "assets/icons/classes/ModuleScript.png",
+   "sha256": "a4e1e5f280ee726641b486bbd3c8d75820450c3a78e4fd6a82e7a3f3dfadfb4d",
+   "size": 308
+  },
+  {
+   "path": "assets/icons/classes/NightVisionEffect.png",
+   "sha256": "b902426f517166b0ac29df4876187127a0f6706778b194eda55a1b4a537a6d02",
+   "size": 6031
+  },
+  {
+   "path": "assets/icons/classes/NumberValue.png",
+   "sha256": "a1048f0bf80ffa6c5a6c3483b6504a206ae80a72e8864b20ff8c513308ab6c23",
+   "size": 494
+  },
+  {
+   "path": "assets/icons/classes/ObjectValue.png",
+   "sha256": "9dad73bf2c1b083c4ed292cd1a533305864e6b6578bac36932dc64c44a737e00",
+   "size": 439
+  },
+  {
+   "path": "assets/icons/classes/OldFilmEffect.png",
+   "sha256": "00038d1460c705ebeaf0b9d0159b00ad137bfd542e86127d6c33d1186910d364",
+   "size": 4855
+  },
+  {
+   "path": "assets/icons/classes/OutlineEffect.png",
+   "sha256": "64632f592b2fb7fd71ed5779a87fb1509d44e227168b2eafb3aabfcab8c0bfd4",
+   "size": 2992
+  },
+  {
+   "path": "assets/icons/classes/Part.png",
+   "sha256": "98d4dfd31c59dd58199d0671b0c448f9752e45f4b590be81542596386bf1b43f",
+   "size": 667
+  },
+  {
+   "path": "assets/icons/classes/ParticleEmitter.png",
+   "sha256": "e5128cb830e7852e3c57608d7d8c81b09fe2abf2e456dbd6635f8fa6a1f176aa",
+   "size": 615
+  },
+  {
+   "path": "assets/icons/classes/Path.png",
+   "sha256": "7278de6c270a35aa95510f29534df9a270a201e8daf02fca28f700be416d5334",
+   "size": 1141
+  },
+  {
+   "path": "assets/icons/classes/PathfindingService.png",
+   "sha256": "1b82c4bec30adaff225684e1c113929e3017503131a11cfc2f65b9698639405b",
+   "size": 1769
+  },
+  {
+   "path": "assets/icons/classes/PixelateEffect.png",
+   "sha256": "235409db812cc7b07eae1be3355c865684c868320dad6188c9d07e0533cdbc90",
+   "size": 2515
+  },
+  {
+   "path": "assets/icons/classes/Player.png",
+   "sha256": "1e96ae3786f518f27d3d0f7ddc834b6dce1c1c47afdf7d2a18886de6749876d9",
+   "size": 468
+  },
+  {
+   "path": "assets/icons/classes/PlayerGui.png",
+   "sha256": "6608fd5eadc07b3681b7a5c525755f218240369a373d8083f4f43906df7450f1",
+   "size": 371
+  },
+  {
+   "path": "assets/icons/classes/Players.png",
+   "sha256": "0c6495457baf8effd94f2e53cbdf1b813fd8a53ceda12c4e3c37c73477cbfb88",
+   "size": 622
+  },
+  {
+   "path": "assets/icons/classes/PointLight.png",
+   "sha256": "911a1157b8f38890a48e826d3e8577b6826f28d995d820a14ff2c20f547d3e7d",
+   "size": 945
+  },
+  {
+   "path": "assets/icons/classes/PrismaticConstraint.png",
+   "sha256": "f6a439111dd4090817ca7a08dd04c23115dcce530f771bc52d08cc88ce6d31d4",
+   "size": 1269
+  },
+  {
+   "path": "assets/icons/classes/RainbowGlowEffect.png",
+   "sha256": "1ee94529eca170c781f6ed018f9b617104d8bae578e4f4638ebdaafa73dea72b",
+   "size": 15974
+  },
+  {
+   "path": "assets/icons/classes/RemoteEvent.png",
+   "sha256": "7192fc5874bfaab6e6b76fd0daf7b2396e007c2244602b8cd272320ccb1dec6e",
+   "size": 647
+  },
+  {
+   "path": "assets/icons/classes/RemoteFunction.png",
+   "sha256": "f5515766d38fd7283d463e3db99894fcc0c98bb4fa047caccc437c989be7159b",
+   "size": 1052
+  },
+  {
+   "path": "assets/icons/classes/ReplicatedStorage.png",
+   "sha256": "82883d62686c37978b82c57670acc5ef58bf0ea153cf760fb055977538251714",
+   "size": 1352
+  },
+  {
+   "path": "assets/icons/classes/RodConstraint.png",
+   "sha256": "44b31b8c1af2788dc2c654fc7bdc5a93e7174b2c4a7f5bf69d4e1883ed0429a5",
+   "size": 932
+  },
+  {
+   "path": "assets/icons/classes/RopeConstraint.png",
+   "sha256": "366e5fcaf44ae984e977fb6a0cef9eafc1b73e60681821adbbaca4003ec6079d",
+   "size": 2078
+  },
+  {
+   "path": "assets/icons/classes/RunService.png",
+   "sha256": "6d61172398c7d250169f7e80ae6081d7675af54a5e9d1faf8608e0f331f7f25a",
+   "size": 526
+  },
+  {
+   "path": "assets/icons/classes/ScreenGui.png",
+   "sha256": "4401df9f5dcbbc83da63b988284c007e93a67e7013d564a7ffad132743f37b2e",
+   "size": 827
+  },
+  {
+   "path": "assets/icons/classes/ScreenShakeEffect.png",
+   "sha256": "9f039448250176d2dd8e3c97777f92c4c37250569b6c4827b0448e62cc866d79",
+   "size": 4653
+  },
+  {
+   "path": "assets/icons/classes/Script.png",
+   "sha256": "53170fa02766ea9ad354af8fbfac86b62b37dd713032e37feefe0666b7b71129",
+   "size": 305
+  },
+  {
+   "path": "assets/icons/classes/ScrollingFrame.png",
+   "sha256": "e9669d4d1b2f74545a7730eb6b250513c5ef8a04711569692a43a088b4a29545",
+   "size": 1014
+  },
+  {
+   "path": "assets/icons/classes/Seat.png",
+   "sha256": "a7db41671a58288d138aac254fa1399fe0896f988b7d8c5d3663623fd9d168c2",
+   "size": 1337
+  },
+  {
+   "path": "assets/icons/classes/ServerScriptService.png",
+   "sha256": "271d6200bd7b197a7bc062c8a5a8ff3e1d5d8594ee38f0f87f23d1371d59cf3d",
+   "size": 422
+  },
+  {
+   "path": "assets/icons/classes/ServerStorage.png",
+   "sha256": "feee0e39095839124d340975ea892af932262d94f32e5c3cd20189ac777f50e5",
+   "size": 1241
+  },
+  {
+   "path": "assets/icons/classes/ShaderEffect.png",
+   "sha256": "f5e47b85f900c8cfbe85cb5b30b9b57df21ca6a29a59d5c676c5cb63c69780f8",
+   "size": 4414
+  },
+  {
+   "path": "assets/icons/classes/ShaderService.png",
+   "sha256": "a0095ce8b441e3a3242d18608c565a40e5ee7cceb1a8be2c5afb6239505ce7a2",
+   "size": 3715
+  },
+  {
+   "path": "assets/icons/classes/Sound.png",
+   "sha256": "1502badb4ddc3b630e8311b1623da2035244e3f7d84fb765005117a29599f412",
+   "size": 466
+  },
+  {
+   "path": "assets/icons/classes/SoundService.png",
+   "sha256": "68d69bddf8a78ca0a03a95fc79e31d34c6f3749af605a58e40c58d9b15c4e6cd",
+   "size": 409
+  },
+  {
+   "path": "assets/icons/classes/SpawnLocation.png",
+   "sha256": "ca7f08931d7a4dd34026c68d8219e535763acb00f8d51c476f341d789a5257f3",
+   "size": 843
+  },
+  {
+   "path": "assets/icons/classes/SpotLight.png",
+   "sha256": "457a600187d2e8221c84ca8f76c0a57bee107279c4a46f5aed3408480d7ab82d",
+   "size": 1328
+  },
+  {
+   "path": "assets/icons/classes/SpringConstraint.png",
+   "sha256": "09c67863eb62618c589ad21441de1cb22e92647eac77fc01de10e565a8e550c6",
+   "size": 1514
+  },
+  {
+   "path": "assets/icons/classes/StarterPack.png",
+   "sha256": "c0085db4529794a805f5f51f77d211859ccd4cc9c1119a35634e7c3ba8ba5ae9",
+   "size": 802
+  },
+  {
+   "path": "assets/icons/classes/StarterPlayer.png",
+   "sha256": "086d1b6919098ab698f8f3905c37f1d270bfb83720123a7555d7cd1903f51374",
+   "size": 468
+  },
+  {
+   "path": "assets/icons/classes/StringValue.png",
+   "sha256": "5b597a46c5884d03c8d1eccc5b8455f193284e0f5466814cd34029edbfb0e468",
+   "size": 593
+  },
+  {
+   "path": "assets/icons/classes/SunRaysEffect.png",
+   "sha256": "042be4d93f5b40d3695af3f2b56929ce38597e181df131f93bf9268803753213",
+   "size": 11438
+  },
+  {
+   "path": "assets/icons/classes/SurfaceAppearance.png",
+   "sha256": "c390d541b4ece6bc990281dff3a5157e2709a612a44ea620ccc8365ff89751b1",
+   "size": 544
+  },
+  {
+   "path": "assets/icons/classes/SurfaceGui.png",
+   "sha256": "2f3a036ad661099e9b099dbecceddfea2c160e0a7861c8062b2457d441e29f9a",
+   "size": 1938
+  },
+  {
+   "path": "assets/icons/classes/TextBox.png",
+   "sha256": "04688bbff7dfe95da574d644251fac5b08a2d76aab143e7d6c128f091c52a9dc",
+   "size": 679
+  },
+  {
+   "path": "assets/icons/classes/TextButton.png",
+   "sha256": "b2c6fd5b91c57b0fc8a590cf99d1e5b59af3e73e6cc1f7e1b5dc6158b83631fe",
+   "size": 1505
+  },
+  {
+   "path": "assets/icons/classes/TextLabel.png",
+   "sha256": "682c043abf5228a4d466b9f9316871defb6c69f709ba1e181aa3e53bae5d9cc9",
+   "size": 387
+  },
+  {
+   "path": "assets/icons/classes/Texture.png",
+   "sha256": "803baa642f7d2b37d5472e369c8497bae262e67200d7268b5045d6f02ac713af",
+   "size": 590
+  },
+  {
+   "path": "assets/icons/classes/Tool.png",
+   "sha256": "766a11d15be2733a29add00b9591a5821512e0e147d0cbe7d288ef86dfce6743",
+   "size": 633
+  },
+  {
+   "path": "assets/icons/classes/ToonEffect.png",
+   "sha256": "e6240502d3b29923b096159b9761cac8eb95c410cb2c60878f168e8bc20d8ac7",
+   "size": 4527
+  },
+  {
+   "path": "assets/icons/classes/Trail.png",
+   "sha256": "eede006df12b68744e93f18632c5bc40ab3e04f6b69999a3e72242fb79a51016",
+   "size": 1692
+  },
+  {
+   "path": "assets/icons/classes/Tween.png",
+   "sha256": "a2020d6891a3332cfcec009c92c7c29a3b5d1b0f831b9c7099770439b0448a04",
+   "size": 628
+  },
+  {
+   "path": "assets/icons/classes/TweenService.png",
+   "sha256": "c195cab9358b9965282666628f0900636967befd32322b1662c35e3474b9c6c8",
+   "size": 566
+  },
+  {
+   "path": "assets/icons/classes/UIAspectRatioConstraint.png",
+   "sha256": "d02f3042fb6052da90b5d4e43ab49dd1e743da44f1d743c5de6da2ff4cafc6f4",
+   "size": 694
+  },
+  {
+   "path": "assets/icons/classes/UICorner.png",
+   "sha256": "8fb24708dffb7bab9da893c2a787f100998f9a0dc8938f841a810ff82f16634c",
+   "size": 971
+  },
+  {
+   "path": "assets/icons/classes/UIGradient.png",
+   "sha256": "774cb623861d7644db8d316eea59a1e2ff355333f051e3473d256b0a4c32a3a7",
+   "size": 1468
+  },
+  {
+   "path": "assets/icons/classes/UIGridLayout.png",
+   "sha256": "f00b6996971a653d43cd617730f9fdbbb87e93ff95dd25e55341ae41b5f31256",
+   "size": 706
+  },
+  {
+   "path": "assets/icons/classes/UIListLayout.png",
+   "sha256": "20707e11cfe0f53e8583e0e5dac97328dcd0c13ee473d9bdf8ff6a374df7ee01",
+   "size": 772
+  },
+  {
+   "path": "assets/icons/classes/UIPadding.png",
+   "sha256": "165ad8dbf1c592af632508008186ae7c54a8de982a2bbaa25911dd38f73bdd4e",
+   "size": 913
+  },
+  {
+   "path": "assets/icons/classes/UIScale.png",
+   "sha256": "0127f5c29700a1c08ea079c38d15a5ab3045f58407e83a0cbb852c77d10979e0",
+   "size": 980
+  },
+  {
+   "path": "assets/icons/classes/UISizeConstraint.png",
+   "sha256": "a72348dc832a8bf1f0bb2b962ebbe1fea2acff7dc4d51962bdfe91941a0dc67f",
+   "size": 529
+  },
+  {
+   "path": "assets/icons/classes/UIStroke.png",
+   "sha256": "8c8642a3bafb857c48449d37c67cd249df1c47a741acdf9f40d2a2919988b4f3",
+   "size": 749
+  },
+  {
+   "path": "assets/icons/classes/UnderwaterEffect.png",
+   "sha256": "40b05a10d6f9dcc0982e043ed4a0608a170c87c31aa13ee612d22eee7dce0f56",
+   "size": 5252
+  },
+  {
+   "path": "assets/icons/classes/UserInputService.png",
+   "sha256": "ecfb3fd130a59092bfe11c67b10017ec56de5c61aba5a80df4e467853a2e9756",
+   "size": 438
+  },
+  {
+   "path": "assets/icons/classes/VectorForce.png",
+   "sha256": "fe80178d08339dc8534ba86c518282dd8c74f01a6a1504f4d9604a3db882a915",
+   "size": 400
+  },
+  {
+   "path": "assets/icons/classes/VehicleSeat.png",
+   "sha256": "2ea11f8353e361246e738e763d77cdcc49550c6fc385bf049273c33e05c53632",
+   "size": 1881
+  },
+  {
+   "path": "assets/icons/classes/VignetteEffect.png",
+   "sha256": "895e4a32aa2027b9cd1eee26f6b2870d1580534e612bf65f45134b9333faf112",
+   "size": 22154
+  },
+  {
+   "path": "assets/icons/classes/WeldConstraint.png",
+   "sha256": "d79c48e8ab73d615b49f3c0f438d54185085ef45617106cba16af8de7cb021a3",
+   "size": 435
+  },
+  {
+   "path": "assets/icons/classes/Workspace.png",
+   "sha256": "721513ed6729f3e77dbb3caf03f81dd999df22aaddbab2b078618f4eae386957",
+   "size": 635
+  },
+  {
+   "path": "assets/icons/toolbar/build.png",
+   "sha256": "62773d09d7ac67c6d783c8268e9a3ddea6ed2c333d3dfd883ba42fe78978ae2b",
+   "size": 466
+  },
+  {
+   "path": "assets/icons/toolbar/light.png",
+   "sha256": "44f877feced07b7caed783ac1c322015453dae0e63601aa5cdb8a52fc4c3b7df",
+   "size": 676
+  },
+  {
+   "path": "assets/icons/toolbar/model.png",
+   "sha256": "4ef49350ca6436659a21a5f07b46315585025980b5effbff45712b66a2a58644",
+   "size": 621
+  },
+  {
+   "path": "assets/icons/toolbar/move.png",
+   "sha256": "7e3d558bdb6f6695f65a41c8751ddb71235f75a099c85bc22597ea3f37949c74",
+   "size": 337
+  },
+  {
+   "path": "assets/icons/toolbar/move_active.png",
+   "sha256": "ae703f800b38075ed7cf7c5d5d97d3f598e675bc866c34ae8175e32e818c0acb",
+   "size": 337
+  },
+  {
+   "path": "assets/icons/toolbar/new.png",
+   "sha256": "913b76aab1bb93b96ab74e4d3e96d3ad94fbbe10d1cfd1485f001cd9162314c1",
+   "size": 343
+  },
+  {
+   "path": "assets/icons/toolbar/open.png",
+   "sha256": "22fb840ec115f947322dab8dbb13db840d446ce0bc8f4d893b95589fd1f612c2",
+   "size": 326
+  },
+  {
+   "path": "assets/icons/toolbar/part.png",
+   "sha256": "934da17f3af1f89defc0ce38a2a946a34c5d4b243d73bc2460c822327030dbb7",
+   "size": 500
+  },
+  {
+   "path": "assets/icons/toolbar/pause.png",
+   "sha256": "1c7143b7ca69a6c9577d841b550df3e5518c9a599217471e910b3593cbda4127",
+   "size": 223
+  },
+  {
+   "path": "assets/icons/toolbar/play.png",
+   "sha256": "2883661a071156e896d17ee14b53f61d70e1d19e71eac7185445c4b621c9d12c",
+   "size": 559
+  },
+  {
+   "path": "assets/icons/toolbar/preview.png",
+   "sha256": "8663b96ec59926f810316b51f7b92ec4461b209b333fa1fc04d7cac4229841a1",
+   "size": 375
+  },
+  {
+   "path": "assets/icons/toolbar/preview_active.png",
+   "sha256": "961d8d44f94eb993a4151e7e169cb4b3495111234c37fb7e8d72fc15d6fe1cd7",
+   "size": 375
+  },
+  {
+   "path": "assets/icons/toolbar/rotate.png",
+   "sha256": "2c5cc9d0e5b9e740c191889371c32937fec1b93e2efcc03cfa34f7bd0139fe9c",
+   "size": 975
+  },
+  {
+   "path": "assets/icons/toolbar/rotate_active.png",
+   "sha256": "4b90ea856474474c4135ddc4d0cf9e728e5495505b82a160cb295e78a0dd0d4b",
+   "size": 984
+  },
+  {
+   "path": "assets/icons/toolbar/save.png",
+   "sha256": "f451d55cbd105c3b8517f832c46c5b8a3af8159ceccc18e9373034b965ae0845",
+   "size": 363
+  },
+  {
+   "path": "assets/icons/toolbar/save_as.png",
+   "sha256": "a357f3246b4df773ea77cf887bc753155f2c08c21f46f36d49a6263c2206fd0e",
+   "size": 498
+  },
+  {
+   "path": "assets/icons/toolbar/scale.png",
+   "sha256": "bb80cdc87af66f0a22516cf9209c1f14a57784cda28085475f0a7fc3fbcd2b02",
+   "size": 515
+  },
+  {
+   "path": "assets/icons/toolbar/scale_active.png",
+   "sha256": "2f356fb0d721273497501748ac4f79e6b8b871c1ec1fcc3551653f32bb9cb0c5",
+   "size": 515
+  },
+  {
+   "path": "assets/icons/toolbar/select.png",
+   "sha256": "fe6eb008139779cf74f7bc55103b4e9da4fd49dbd77431b04cbc8248312dc5cb",
+   "size": 510
+  },
+  {
+   "path": "assets/icons/toolbar/select_active.png",
+   "sha256": "9daf6a791bd7dc8889e03793f8d2255c664c6eb00964c5f6f319bf79a4a460d4",
+   "size": 510
+  },
+  {
+   "path": "assets/icons/toolbar/settings.png",
+   "sha256": "b0c42b49349105ec06a0a96930c3f1e6a0381b73e1f917f8363bdaecfe65fb9d",
+   "size": 451
+  },
+  {
+   "path": "assets/icons/toolbar/snap.png",
+   "sha256": "9e733fa75351b91cd8ce25a76ae4ee018ad950addb95142b1bd8a5e1dac399cd",
+   "size": 523
+  },
+  {
+   "path": "assets/icons/toolbar/snap_active.png",
+   "sha256": "282aff6ca592489a280371c727e00de31c94e307460475707ba7263bcba8cafd",
+   "size": 523
+  },
+  {
+   "path": "assets/icons/toolbar/step_into.png",
+   "sha256": "52c95bc52cc813908366867f740ab3c4b78ec208ef69a4d4ef75b1760118e22c",
+   "size": 571
+  },
+  {
+   "path": "assets/icons/toolbar/step_out.png",
+   "sha256": "d59036269152d42244dfb434b1f0b2bbed0e52fb9a22635dac897464838c6f3e",
+   "size": 595
+  },
+  {
+   "path": "assets/icons/toolbar/step_over.png",
+   "sha256": "4bd93d623ef8abde2588c5200a878ed7f2dbc243d9ee9930999df9c7d5178fc0",
+   "size": 871
+  },
+  {
+   "path": "assets/icons/toolbar/stop.png",
+   "sha256": "1f76eae7b33c0bfe067dd6b0e0ac550042c231fcf339f7fd20554f30b0605985",
+   "size": 212
+  },
+  {
+   "path": "assets/icons/toolbar/team_test.png",
+   "sha256": "e16b3afa435700ff72f203358a360b08256a6f2b7de812e5f867726ad501f9f4",
+   "size": 1025
+  },
+  {
+   "path": "assets/icons/toolbar/terrain.png",
+   "sha256": "5ecbb46483e0eae765a76118b9e16c56df3695b3c2748f0d33a2daf5d2a0bd2a",
+   "size": 538
+  },
+  {
+   "path": "assets/icons/toolbar/terrain_active.png",
+   "sha256": "f144224e522034d7267a0cce0407ba1cb43cf9b9eda430ff4c1feecb2e3e833b",
+   "size": 538
+  },
+  {
+   "path": "assets/icons/toolbar/ui.png",
+   "sha256": "6450330ae46954f6d0f1ed5ec27307d0d02c3bc5469fbf32244542b42eed8163",
+   "size": 364
+  },
+  {
+   "path": "assets/icons/toolbar/ui_active.png",
+   "sha256": "c08d697c5af8a5e1b10b67c19f07b58ee728bd41a0b3eab0ac2e368e64bd4ba9",
+   "size": 364
+  },
+  {
+   "path": "assets/icons/ui/add.png",
+   "sha256": "69c47453b613aa97dc9de245dab03ad518bef36ce0274ca25e4c5de4f976a577",
+   "size": 239
+  },
+  {
+   "path": "assets/icons/ui/align_bottom.png",
+   "sha256": "bf05ab23a4e95ed50070eb8720b8bd044ba8487608620b5f16270fb8746aa8c4",
+   "size": 429
+  },
+  {
+   "path": "assets/icons/ui/align_center.png",
+   "sha256": "3623ee88d93ffb49c5378467c158dcc5cccd0753f4d6028032ba960dc133f29a",
+   "size": 495
+  },
+  {
+   "path": "assets/icons/ui/align_left.png",
+   "sha256": "b4c57bc336f34f7a3fce7a1578f1895c9165c28b4543dea35762b13cb7a11590",
+   "size": 461
+  },
+  {
+   "path": "assets/icons/ui/align_middle.png",
+   "sha256": "1007f98b28080f19281a90705df880428e1d7f58d4bd558a10d87d9b824d8352",
+   "size": 429
+  },
+  {
+   "path": "assets/icons/ui/align_right.png",
+   "sha256": "0da6ccfc73d08e16da15f7ffc4d9b1681a9d6145f3f85f3d3dce7b2644a9bc64",
+   "size": 456
+  },
+  {
+   "path": "assets/icons/ui/align_top.png",
+   "sha256": "38c73cc8fce8cfbbf54e96325125957a52c7cb535a57bb05e52fcdfb77550bcd",
+   "size": 425
+  },
+  {
+   "path": "assets/icons/ui/backward.png",
+   "sha256": "b4327390c7a4f9a15ec099bd1c43d74074bce83b56ae1fc561f5ecd28e819fff",
+   "size": 594
+  },
+  {
+   "path": "assets/icons/ui/close.png",
+   "sha256": "12e3c8a01e3e1ab28421675f5fd00bf0aebc300e9f1c86a135e761e19570da1d",
+   "size": 337
+  },
+  {
+   "path": "assets/icons/ui/copy.png",
+   "sha256": "061f5f3762224a6b0cf7449c16d6439915ee1a759e4c1e1a8b8eeb5d9d3f80e8",
+   "size": 418
+  },
+  {
+   "path": "assets/icons/ui/error.png",
+   "sha256": "be178c646dc4e780ae7f9d163cd0a6de06ceca2e240d3db2316ecf0f93fea798",
+   "size": 553
+  },
+  {
+   "path": "assets/icons/ui/eye.png",
+   "sha256": "913cd12423615cf2c25aac69e060f488f381164b5bddd05c5ea44710207be852",
+   "size": 676
+  },
+  {
+   "path": "assets/icons/ui/eye_off.png",
+   "sha256": "e28fe779c6e9b42cb77240052fdbf11ae39ee99bace4b121900867e788183207",
+   "size": 1085
+  },
+  {
+   "path": "assets/icons/ui/fill.png",
+   "sha256": "d8059f666e54bb86e1102571d84056359ed0c0ed40390eefce6f7d3b779156cf",
+   "size": 925
+  },
+  {
+   "path": "assets/icons/ui/forward.png",
+   "sha256": "899ed6865b7fc04b4aafb42be71ac97cfd08458418c5029fe1472e99c977ebde",
+   "size": 584
+  },
+  {
+   "path": "assets/icons/ui/group.png",
+   "sha256": "4058fa41dc133ca11b8d80913fafff5f264cb4c42df235fe231889b9f9a3cc18",
+   "size": 661
+  },
+  {
+   "path": "assets/icons/ui/info.png",
+   "sha256": "c8bf2531e26ef2c5a3564f9b6eb5742e83e71d7e7e77b87c69bd52087fdf827c",
+   "size": 535
+  },
+  {
+   "path": "assets/icons/ui/layers.png",
+   "sha256": "85c93a2fa6708054fdc94064322554a45f64b9c78c8bac8cd8448ce2a301496a",
+   "size": 1104
+  },
+  {
+   "path": "assets/icons/ui/lock.png",
+   "sha256": "b4a88dbc170c6d2f60943b63e850b6fc14b612a54919c54c367da46d7df2d19f",
+   "size": 782
+  },
+  {
+   "path": "assets/icons/ui/logo.png",
+   "sha256": "23b0d5354eab8ce7f78e69a2b287e60c9358952a903277c06329fb0a1336e6e2",
+   "size": 381
+  },
+  {
+   "path": "assets/icons/ui/percent.png",
+   "sha256": "5e70ea115d1568dae5451cc4c94feb98889b2641e67bb74136c594733f7aa2da",
+   "size": 1063
+  },
+  {
+   "path": "assets/icons/ui/search.png",
+   "sha256": "fe6a156889830ba3b8296df0fa20389f13608158c91ad9b2882d54c701a84f66",
+   "size": 585
+  },
+  {
+   "path": "assets/icons/ui/spread_h.png",
+   "sha256": "781909b7dc5676d32528b388a494319a23995c820a81e159d4cbd4f9c7cdaecd",
+   "size": 471
+  },
+  {
+   "path": "assets/icons/ui/spread_v.png",
+   "sha256": "24a519a1420fbf372fc84a801e5baa1afd9181b33f79a3467346bff376282615",
+   "size": 402
+  },
+  {
+   "path": "assets/icons/ui/sun.png",
+   "sha256": "c51252cdaf885ebe2acad9bace633063a96b30054c27a78aefc602bb58e921f5",
+   "size": 448
+  },
+  {
+   "path": "assets/icons/ui/team.png",
+   "sha256": "e071e50763f1ea27775b8d6152f05679fa19904a7190f10f86c3b169cb907baf",
+   "size": 911
+  },
+  {
+   "path": "assets/icons/ui/templates.png",
+   "sha256": "51733968e7fbcdfe6c63acaf95652b20b9c0577e307568b39ea49643c4b90a74",
+   "size": 885
+  },
+  {
+   "path": "assets/icons/ui/unlock.png",
+   "sha256": "2f9e4160fe6610575184a782590e8aeef5203cc172c1e7e60d0916dc86d29c69",
+   "size": 771
+  },
+  {
+   "path": "assets/icons/ui/update.png",
+   "sha256": "4404a1ddfa69d9a7d61234fc3d9b0310340a88b40784fa1c55311b817cee5290",
+   "size": 539
+  },
+  {
+   "path": "assets/icons/ui/warn.png",
+   "sha256": "009bdfb50f62a1f3f682d1bfba1910016769098d4ca4a0ad29eb22b8124810dc",
+   "size": 560
+  },
+  {
+   "path": "glfw3.dll",
+   "sha256": "611a3267310a4c4964c8c25ae6c129144e0932b57a250dc8115be2d05b796560",
+   "size": 235520
+  },
+  {
+   "path": "msvcp140.dll",
+   "sha256": "dc1a23807996fa7876a73df67568e1d447e11c100bdcd55bd93c16102b342264",
+   "size": 652224
+  },
+  {
+   "path": "msvcp140_atomic_wait.dll",
+   "sha256": "060d73773fe26183a3ec3bc4dc2e3c0823d64699abb12a599f8a3793e16e968b",
+   "size": 58816
+  },
+  {
+   "path": "vcruntime140.dll",
+   "sha256": "79fff492268d30dd8a9b0d36ad40f9fb1128fe9c94f3b1fb5059f31a38584055",
+   "size": 176496
+  },
+  {
+   "path": "vcruntime140_1.dll",
+   "sha256": "6355ae86da8aa1ae02abd22dec90ef1cf84157eb208312380674dfe056912a47",
+   "size": 50624
+  }
+ ]
+}
