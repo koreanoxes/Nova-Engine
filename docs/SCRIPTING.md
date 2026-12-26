@@ -791,23 +791,63 @@ detector.MouseHoverLeave:Connect(function() highlight.Enabled = false end)
 
 ## Интерфейс игры
 
-Кнопка **UI** на панели переключает между сценой (3D) и режимом «Интерфейс» (экран игры). В этом режиме элементы
-добавляются кнопками `+ ScreenGui`, `+ Frame`, `+ TextLabel`, `+ TextButton` или правой кнопкой по экрану,
-перетаскиваются мышью, размер меняется за уголок, стрелки сдвигают на 1 пиксель (с Shift на 10).
+Как расставлять элементы мышью, описано в [GUIDE.md](GUIDE.md), раздел «Интерфейс игры». Здесь — свойства и события.
 
 | Объект | Свойства и события |
 |---|---|
 | ScreenGui | `Enabled`, `ResetOnSpawn`; в игре виден в `PlayerGui` игрока |
-| Frame | `Position`, `Size` (UDim2), `Visible`, `ZIndex`, `BackgroundColor3`, `BackgroundTransparency` |
-| TextLabel | то же, плюс `Text`, `TextColor3`, `TextSize` |
-| TextButton | то же, плюс `MouseButton1Click` и `Activated` (только у клиента) |
+| любой элемент | `Position`, `Size` (UDim2), `AnchorPoint` (Vector2), `Rotation`, `Visible`, `ZIndex`, `LayoutOrder`, `ClipsDescendants`, `BackgroundColor3`, `BackgroundTransparency`; только чтение: `AbsolutePosition`, `AbsoluteSize`. События `MouseEnter`, `MouseLeave` |
+| TextLabel, TextButton, TextBox | `Text`, `TextColor3`, `TextSize`, `Font`, `TextWrapped`, `TextScaled`, `TextTransparency`, `TextXAlignment`, `TextYAlignment` |
+| TextButton, ImageButton | `AutoButtonColor`; события `MouseButton1Click`, `Activated`, `MouseButton1Down`, `MouseButton1Up`, `MouseButton2Click` |
+| ImageLabel, ImageButton | `Image`, `ImageColor3`, `ImageTransparency`, `ScaleType` (`Stretch`, `Fit`, `Crop`, `Tile`), `TileSize` (Vector2, пиксели) |
+| TextBox | `PlaceholderText`, `PlaceholderColor3`, `ClearTextOnFocus`, `MultiLine`, `TextEditable`; методы `CaptureFocus`, `ReleaseFocus`, `IsFocused`; события `Focused`, `FocusLost(enterPressed)` |
+| ScrollingFrame | `CanvasSize`, `AutomaticCanvasSize`, `CanvasPosition`, `ScrollBarThickness`, `ScrollBarImageColor3`, `ScrollingEnabled`, `AbsoluteCanvasSize` |
 
-У TextLabel и TextButton есть `TextXAlignment` (`Left`, `Center`, `Right`) и `TextYAlignment`
+Оформление — объекты, которые кладут внутрь элемента:
+
+| Объект | Что делает | Свойства |
+|---|---|---|
+| UICorner | скругляет углы | `CornerRadius` (UDim); `UDim.new(0.5, 0)` — круг или «таблетка» |
+| UIStroke | обводит рамку, а у текста — буквы | `Color`, `Thickness`, `Transparency`, `ApplyStrokeMode` (`Contextual`, `Border` — всегда рамку) |
+| UIGradient | плавно меняет цвет | `ColorFrom`, `ColorTo`, `TransparencyFrom`, `TransparencyTo`, `Rotation` |
+| UIPadding | отступы от краёв | `PaddingLeft`, `PaddingRight`, `PaddingTop`, `PaddingBottom` (UDim) |
+| UIListLayout | ставит детей в ряд или столбик | `FillDirection`, `Padding`, `HorizontalAlignment`, `VerticalAlignment`, `SortOrder`, `Wraps` |
+| UIGridLayout | ставит детей сеткой | `CellSize`, `CellPadding` (UDim2), `FillDirection`, `FillDirectionMaxCells`, выравнивание и `SortOrder` |
+| UIAspectRatioConstraint | держит пропорции | `AspectRatio` (ширина / высота) |
+| UISizeConstraint | ограничивает размер | `MinSize`, `MaxSize` (Vector2, пиксели) |
+| UIScale | увеличивает элемент вместе с содержимым | `Scale` |
+
+События и ввод работают только у клиента. Пока игрок печатает в TextBox, `UserInputService` сообщает о клавишах с
+`gameProcessed = true`, а `UserInputService:GetFocusedTextBox()` возвращает это поле.
+
+`Image` принимает объект `Texture` или путь к картинке проекта: `label.Image = game.ReplicatedStorage.MyTexture`.
+
+```lua
+-- поле ввода: приветствие после Enter
+local box = script.Parent
+box.FocusLost:Connect(function(enterPressed)
+    if enterPressed then print("Привет, " .. box.Text) end
+end)
+```
+
+```lua
+-- список, который заполняет скрипт: ScrollingFrame с UIListLayout внутри
+local list = script.Parent
+for i = 1, 20 do
+    local row = Instance.new("TextLabel")
+    row.Size = UDim2.new(1, -12, 0, 40)
+    row.LayoutOrder = i
+    row.Text = "Строка " .. i
+    row.Parent = list
+end
+```
+
+`TextXAlignment` (`Left`, `Center`, `Right`) и `TextYAlignment`
 (`Top`, `Center`, `Bottom`), значения из `Enum.TextXAlignment` и `Enum.TextYAlignment`.
 Надписи и рамки поверх кнопки не мешают её нажать.
 
 При перетаскивании элемент примагничивается серединой и краями к родителю, экрану и соседям, а розовая линия
-показывает, к чему именно. Кнопка «Привязка» выключает это совсем, зажатый Alt - на время.
+показывает, к чему именно. Кнопка **Snap** выключает это совсем, зажатый Alt - на время.
 
 Позицию (X и Y разом) копируют кнопками `PositionClipboard` в Properties, правой кнопкой по экрану или
 Ctrl+Shift+C / Ctrl+Shift+V. Размер - кнопками `SizeClipboard` или правой кнопкой. Вставка действует на все
@@ -826,8 +866,11 @@ button.MouseButton1Click:Connect(function()
 end)
 ```
 
-Шрифт в собранной игре содержит латиницу и кириллицу. Пока нет `ImageLabel`, `TextBox`, `ScrollingFrame`,
-`UICorner` и `AnchorPoint`.
+Шрифты (`Enum.Font`): `Default` (шрифт интерфейса редактора), `Bold`, `Mono`, `Serif`, `Comic`, `Heavy` — с латиницей и
+кириллицей. Кроме `Default`, они берутся из Windows, в папку игры не копируются.
+
+Отличия от Roblox: у `UIGradient` два цвета вместо `ColorSequence`; повёрнутая рамка не обрезает содержимое; нет
+`UIPageLayout`, `UITableLayout`, `ViewportFrame`, `CanvasGroup`, `RichText`, `AutomaticSize` у обычных элементов.
 
 ### Разрешения
 
