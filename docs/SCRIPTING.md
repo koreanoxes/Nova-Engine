@@ -15,7 +15,7 @@
 | LocalStorage | клиентское хранилище | да |
 | GuiService | шаблоны интерфейса: `ScreenGui` копируются игроку в `PlayerGui` | да |
 | StarterPack | предметы (`Tool`), которые игрок получает при появлении | да |
-| SoundService | звуки (пока только контейнер) | да |
+| SoundService | звуки, слышные везде одинаково (музыка) | да |
 | EventService | RemoteEvent, RemoteFunction, BindableEvent, BindableFunction | да |
 | StarterPlayer | настройки персонажа и камеры | да |
 | LightningService | свет, небо, цветокоррекция | да |
@@ -76,33 +76,50 @@
 `ClearAllChildren`, `Clone`, `Instance.new`, а также доступ к детям по имени (`workspace.Car.Body`).
 
 **Part / Mesh:** `Position`, `Orientation`, `CFrame`, `Size`, `Color`, `Anchored`, `Mass`, `Friction`, `Elasticity`,
-`Locked`, `MouseLocked` (не выбрать мышью в редакторе), `Shape`, `Transparency` (0..1), `CanCollide`, `AssemblyLinearVelocity`, `AssemblyAngularVelocity`, `ApplyImpulse`, `GetPivot`, `PivotTo`, `Touched`.
+`Locked`, `MouseLocked` (не выбрать мышью в редакторе), `Shape`, `Material`, `CastShadow`, `CollisionFidelity`, `Transparency` (0..1), `CanCollide`, `AssemblyLinearVelocity`, `AssemblyAngularVelocity`, `ApplyImpulse`, `GetPivot`, `PivotTo`, `Touched`.
 Присвоение `CFrame` двигает всю сварную сборку, `Position` и `Orientation` — только эту деталь.
 
 **Другие объекты:** Model (`PrimaryPart`, `WorldPivot`, `MoveTo`, `PivotTo`), WeldConstraint (`Part0`, `Part1`,
 `Enabled`), скрипты (`Enabled`, `Disabled`), SurfaceAppearance (`Color`, `Roughness`, `Metalness`, карты).
 
 **LightningService:** `Ambient`, `Brightness`, `SunDirection`, `SkyColor`, `ExposureCompensation`, `Contrast`,
-`Saturation`, `TintColor`, `SunColor`, `HorizonColor`, `FogDensity`, `GlobalShadows`, `ShadowSoftness`.
+`Saturation`, `TintColor`, `SunColor`, `HorizonColor`, `FogDensity`, `GlobalShadows`, `ShadowSoftness`,
+`AmbientOcclusion`, `Clouds`, `ClockTime`.
 
 **События дерева:** `ChildAdded`, `ChildRemoved`, `DescendantAdded`, `DescendantRemoving`, `Destroying`.
 Подключение: `:Connect`, `:Once`, `:Wait`, у соединения `:Disconnect`.
+
+**Изменения свойств:** `Changed(имяСвойства)` и `GetPropertyChangedSignal("Имя")` есть у любого объекта. Они
+срабатывают, когда свойство меняет **скрипт** или `TweenService` и новое значение отличается от прежнего.
+Движение от физики и анимаций событий не вызывает. У объектов-значений `Changed` передаёт само значение.
+
+```lua
+part:GetPropertyChangedSignal("Transparency"):Connect(function()
+    print("теперь", part.Transparency)
+end)
+```
 
 **Атрибуты** есть у любого объекта: `SetAttribute(имя, значение)`, `GetAttribute(имя)`, `GetAttributes()`,
 `GetAttributeChangedSignal(имя)`, событие `AttributeChanged(имя)`. Подробности — в разделе «Атрибуты».
 
 **Прочее:** `task.wait/spawn/defer/delay/cancel`, `wait`, `spawn`, `delay`, `require`, `typeof`, `Vector3`, `Color3`,
-`CFrame`, `Enum.PartType`, `RunService:IsServer/IsClient/Heartbeat`, `Players.LocalPlayer`, `Players.PlayerAdded`.
+`CFrame`, `Enum.PartType`, `RunService:IsServer/IsClient/IsStudio/Heartbeat`, `Players.LocalPlayer`, `Players.PlayerAdded`.
+
+**Сборка:** `game.Version` — версия вида `"1.0.0"`, `game.BuildChannel` — `"Development"`, `"Alpha"`, `"Beta"` или
+`"Release"`. `RunService:IsStudio()` — `true` при запуске в редакторе, `false` в собранной игре.
 
 Скрипт, который выполняется дольше 5 секунд без `task.wait`, прерывается.
 
 ## Персонаж
 
-Готовый персонаж по умолчанию **выключен**: камера свободная (WASD, ПКМ, Q/E). Чтобы он появлялся, выберите
-в дереве `StarterPlayer` и поставьте галочку `CharacterAutoLoads`.
+Встроенного персонажа в движке нет. Персонажа вы делаете сами:
 
-С галочкой при запуске игроку создаётся персонаж: модель с именем игрока в Workspace. Внутри невидимая капсула
-`HumanoidRootPart`, видимые блоки (`Head`, `Torso`, руки, ноги, глаза), приваренные к ней, и `Humanoid`.
+- **Автоматически.** Положите в `StarterPlayer` модель с именем `StarterCharacter` и включите там
+  `CharacterAutoLoads`. В ней нужна деталь `HumanoidRootPart` (или задан `PrimaryPart`), остальные детали
+  приварены к ней, всё с физикой и без `Anchored`; для ходьбы по WASD добавьте `Humanoid`. При появлении
+  игрока модель копируется в Workspace под его именем. `LoadCharacter()` копирует её заново.
+- **Скриптом.** Назначьте `Player.Character` сами (см. «Свой игрок» ниже).
+
 Он появляется на первом `SpawnLocation` (меню «Создать»), а без него — на верхней поверхности в центре мира.
 
 Управление: WASD или стрелки (относительно камеры), пробел — прыжок, правая кнопка мыши — вращать камеру,
@@ -118,6 +135,25 @@
 
 Единицы — примерно метры, поэтому скорости меньше, чем в Roblox (6 и 5 вместо 16 и 50).
 `MoveTo` сдаётся через 8 секунд: `MoveToFinished` приходит с `false`.
+
+### Здоровье, смерть и возрождение
+
+| | |
+|---|---|
+| `Humanoid.Health`, `MaxHealth` | здоровье и его предел (100) |
+| `Humanoid.HealthRegen` | сколько процентов `MaxHealth` восстанавливается за секунду (1) |
+| `Humanoid:TakeDamage(число)` | отнять здоровье |
+| `Humanoid.HealthChanged(здоровье)`, `Humanoid.Died` | события |
+| `Players.RespawnTime` (есть и в `StarterPlayer`) | через сколько секунд после смерти персонаж появится снова |
+
+Здоровье меняйте в `Script` (на сервере). Шип, который ранит (`Script` внутри детали):
+
+```lua
+script.Parent.Touched:Connect(function(other)
+    local humanoid = other.Parent:FindFirstChildOfClass("Humanoid")
+    if humanoid then humanoid:TakeDamage(25) end
+end)
+```
 
 NPC — это любая модель с деталью `HumanoidRootPart` и объектом `Humanoid`; остальные детали приварите
 к `HumanoidRootPart` через WeldConstraint и не закрепляйте (`Anchored = false`).
@@ -139,13 +175,14 @@ end)
 
 Персонаж едет вместе с тем, на чём стоит: вверх, вниз, вбок и по кругу. Ничего настраивать не нужно — подойдёт
 закреплённая деталь, которую двигает `TweenService`, скрипт или анимация, и незакреплённая с объектами движения.
-Прыжок на едущей платформе сохраняет её скорость, поэтому персонаж приземляется на неё же.
+Прыгать на едущей платформе можно как на земле: пока она под персонажем, он и в воздухе движется вместе с ней,
+даже если его скоростью управляет `BodyVelocity`. Перепрыгнув за край, персонаж сохраняет инерцию платформы
+(кроме осей, которыми управляет объект движения).
 
 * **Вверх:** прыжок самую малость выше обычного.
 * **Вниз:** персонаж просто стоит на платформе; прыгать можно как на земле.
 
-Пока персонаж в прыжке над платформой, она везёт его по высоте, поэтому скорость лифта не подбрасывает его
-и не вжимает в пол.
+Скорость лифта не подбрасывает прыгающего персонажа и не вжимает его в пол.
 
 Если платформу телепортировали далеко (больше 3 стадов за кадр), персонаж остаётся на месте.
 
@@ -336,8 +373,20 @@ print(Config.Speed)
 `MaxForce = Vector3.new(4000, 0, 4000)` двигает по земле и не мешает падать и прыгать.
 Невесомость - это `BodyForce` с силой `9.81 * масса всей сборки` вверх.
 
-Внутри стандартного персонажа (с Humanoid) объект забирает у Humanoid свою ось: `BodyVelocity` с силой по Y
+Внутри персонажа с `Humanoid` объект забирает у Humanoid свою ось: `BodyVelocity` с силой по Y
 даёт полёт, `BodyGyro` и `BodyAngularVelocity` поворачивают его только вокруг вертикали.
+
+## Bone
+
+`Bone` — кость скелета `Mesh` (создаётся при импорте FBX со скелетом или вручную). Свойства те же, что у
+`Attachment`: `Position`, `Orientation`, `CFrame` относительно родителя (меша или другой кости) и
+`WorldPosition`, `WorldOrientation`, `WorldCFrame` в мире. Вершины следуют за костями автоматически; кости
+двигаются анимацией (дорожка с именем кости) или скриптом:
+
+```lua
+local bone = mesh:FindFirstChild("Spine", true)
+bone.Orientation = Vector3.new(0, 0, 30)   -- меш согнётся в этом месте
+```
 
 ## Attachment и объекты движения с ним
 
@@ -381,13 +430,15 @@ align.Parent = part
 панель предметов: клавиши 1–9 или щелчок берут предмет в руку и убирают обратно. Из скрипта:
 `tool.Parent = character`, `Humanoid:EquipTool(tool)`, `Humanoid:UnequipTools()`.
 
-Новый Tool из меню «Создать» уже содержит деталь `Handle`: за неё предмет держат правой рукой. Остальные
+Новый Tool создаётся пустым. Добавьте в него деталь с именем `Handle`: за неё предмет держат правой рукой
+(деталью `Right Arm`; без неё предмет висит сбоку от `HumanoidRootPart`). Остальные
 детали разместите рядом и приварите (или оставьте без сварки — они приварятся к `Handle` сами). В руке все
 детали предмета перестают быть закреплёнными.
 
 | Что | Описание |
 |---|---|
 | `GripPos`, `GripOrientation`, `Grip` | как предмет лежит в руке |
+| `ArmRotation` | поворот `Right Arm`, пока предмет в руке, в градусах: `Vector3.new(90, 0, 0)` — рука вперёд |
 | `RequiresHandle` | по умолчанию `true`: предмет держится за `Handle` |
 | `Enabled` | `false` — щелчок не вызывает `Activated` |
 | `ToolTip` | подсказка (пока нигде не показывается) |
@@ -427,7 +478,7 @@ if hit then print(hit.Instance.Name, hit.Position, hit.Normal, hit.Distance) end
 
 Луч видит только детали с физикой. Проходимые (`CanCollide = false`) он тоже видит.
 
-## Свой игрок вместо стандартного
+## Свой игрок
 
 `Player.Character` можно назначить из серверного `Script`: персонажем станет любая Model, Humanoid не нужен.
 Тем, что внутри этой модели, управляет клиент: из `LocalScript` на него действуют объекты движения,
@@ -439,7 +490,7 @@ if hit then print(hit.Instance.Name, hit.Position, hit.Normal, hit.Distance) end
 - остальные части (голова и т.п.), приваренные к ней через `WeldConstraint`, тоже с физикой и без `Anchored`;
 - `PrimaryPart` модели = `HumanoidRootPart`.
 
-**2. Стандартный персонаж должен быть выключен:** `StarterPlayer` → `CharacterAutoLoads` = false (так в новом проекте).
+**2. Автоматический персонаж должен быть выключен:** `StarterPlayer` → `CharacterAutoLoads` = false (так в новом проекте).
 
 **3. `Script` в `ServerScriptService`** - выдаёт игроку модель:
 
@@ -522,7 +573,7 @@ end)
 
 ## Анимации: Animator
 
-Ключевые кадры делают в окне **View → Анимации** (см. [GUIDE.md](GUIDE.md)). Скрипт загружает анимацию в
+Ключевые кадры делают в окне **View → Animation Editor** (см. [GUIDE.md](GUIDE.md)). Скрипт загружает анимацию в
 `Animator` и получает дорожку `AnimationTrack`:
 
 | | |
@@ -536,9 +587,19 @@ end)
 | `track.Looped`, `track.TimePosition` | можно менять |
 | `track.IsPlaying`, `track.Length`, `track.Speed`, `track.Animation` | только чтение |
 | `track.Stopped` | вызван `Stop` или кончилась незацикленная анимация |
+| `track.Priority` | `Enum.AnimationPriority`: `Core`, `Idle`, `Movement`, `Action` … `Action4`; можно менять |
+| `track.MarkerReached(имя, параметр)` | анимация дошла до события |
+| `track:GetMarkerReachedSignal("имя")` | то же для одного события; приходит параметр (строка) |
+
+События ставят в строке **Animation Events** окна анимаций. Звук шага на событии `Step`:
+
+```lua
+walk:GetMarkerReachedSignal("Step"):Connect(function() stepSound:Play() end)
+```
 
 Дорожку, запущенную сервером, видит и клиент. Запущенная в `LocalScript` есть только у этого клиента.
-Позже запущенная дорожка перекрывает те же детали у запущенных раньше — в меру своей силы. Поэтому переход
+Из дорожек, которые двигают одну деталь, видна та, у которой выше `Priority`. При равном приоритете позже
+запущенная перекрывает запущенные раньше — в меру своей силы. Поэтому переход
 делается так: `walk:Stop(0.2) run:Play(0.2)`. `Stopped` приходит сразу при `Stop`, затухание идёт после.
 
 Дорожка **сервера** двигает и столкновения закреплённых деталей (дверь, мост, ловушка); `Position` в
@@ -640,6 +701,55 @@ for size = 0, 20 do
     task.wait()
 end
 ```
+
+## Лампы, неон и время суток
+
+```lua
+local lamp = workspace.Part
+lamp.Material = Enum.Material.Neon
+
+local light = Instance.new("PointLight")   -- или "SpotLight" (ещё Angle и Face)
+light.Color = Color3.fromRGB(255, 180, 80)
+light.Brightness = 2
+light.Range = 16
+light.Parent = lamp
+
+Instance.new("BloomEffect", game:GetService("Lighting"))
+```
+
+Смена дня и ночи (`Script`), `ClockTime` — часы от 0 до 24:
+
+```lua
+local lighting = game:GetService("Lighting")
+local RunService = game:GetService("RunService")
+
+RunService.Heartbeat:Connect(function(dt)
+    lighting.ClockTime = (lighting.ClockTime + dt * 0.5) % 24   -- сутки за 48 секунд
+end)
+```
+
+Эффекты `BloomEffect` и `SunRaysEffect` в редакторе называются `Bloom` и `SunRays`.
+
+## Звуки: Sound
+
+```lua
+local sound = Instance.new("Sound")
+sound.SoundId = "builtin:Coin"        -- готовый звук движка
+sound.Volume = 0.5
+sound.Parent = workspace.Coin          -- слышно из этой детали; в SoundService - везде одинаково
+sound:Play()
+```
+
+Методы: `Play`, `Stop`, `Pause`, `Resume`. Свойства: `SoundId`, `Volume`, `PlaybackSpeed`, `Looped`, `Playing`,
+`TimePosition`, `TimeLength`, `IsPlaying`, `IsLoaded`, `RollOffMinDistance`, `RollOffMaxDistance`. События: `Played`,
+`Ended`. Звук, запущенный сервером, слышен игроку, запущенный в `LocalScript` — тоже.
+`SoundService:PlayLocalSound(sound)` запускает звук сначала. Файлы добавляют в редакторе (см. [GUIDE.md](GUIDE.md), «Звуки»).
+
+## Частицы: ParticleEmitter
+
+`emitter:Emit(20)` выпускает 20 частиц сразу, `emitter:Clear()` убирает все. Для вспышки по событию поставьте
+`Rate = 0` и вызывайте `Emit`. Остальное — свойства из Properties: `Enabled`, `Rate`, `Lifetime`, `Speed`,
+`SpreadAngle`, `Acceleration`, `Drag`, `RotSpeed`, `LightEmission`, `Shape`, `EmissionDirection` и другие.
 
 ## ClickDetector
 
@@ -774,13 +884,45 @@ label.Text = "Привет"
 
 ## Чего пока нет
 
-- Воспроизведения звука в SoundService.
-- Точечных источников света, bloom и SSAO (тени даёт только солнце).
+- Теней от ламп (тени даёт только солнце).
 - Геймпада и касаний, луча из курсора в мир (`GetMouse`, `ViewportPointToRay`).
-- События `Changed` у обычных объектов (есть у объектов-значений; у атрибутов — `AttributeChanged`).
-- Здоровья и смерти персонажа (`Health`, `Died`), `StarterCharacter`, захвата курсора.
-- Суставов `Motor6D` (вместо них — сварки), событий на ключах анимации, приоритетов дорожек.
+- Захвата курсора.
+- Суставов `Motor6D` (вместо них — сварки).
 - Выбрасывания предметов клавишей (`CanBeDropped`), значков предметов.
 - Соединений между Attachment (`HingeConstraint`, `RopeConstraint`, `SpringConstraint` и т.п.).
 - Несталкивающаяся деталь, приваренная к обычной сборке, не вызывает `Touched`.
 - Игрок один, сети нет: клиент и сервер работают в одной программе.
+
+## Свой шейдер: ShaderEffect
+
+```lua
+local fx = Instance.new("ShaderEffect")
+fx.Source = [[
+uniform float Strength = 0.5;
+uniform vec3 TintColor = vec3(1.0, 0.8, 0.8);
+void mainImage(inout vec4 color, in vec2 uv) {
+    color.rgb = mix(color.rgb, color.rgb * TintColor, Strength);
+}
+]]
+fx.Parent = game:GetService("ShaderService")
+
+fx.Strength = 0.9                          -- параметры из uniform
+fx.TintColor = Color3.new(1, 0.5, 0.5)     -- vec3 принимает Color3 или Vector3
+fx.Enabled = false
+```
+
+`Source` — текст шейдера, `Enabled` — включён ли. Параметры (`uniform float`, `int`, `bool`, `vec3`) читаются и пишутся по имени.
+Имена, начинающиеся на `u` и заглавную букву (`uTime`, `uImage`), заняты движком.
+
+Готовые шейдеры — отдельные классы (`CRTEffect`, `PixelateEffect`, `FilmGrainEffect`, `NightVisionEffect`, `OutlineEffect` и др., полный список в GUIDE.md).
+Их параметры меняются так же:
+
+```lua
+local tv = Instance.new("CRTEffect")
+tv.Parent = game:GetService("ShaderService")
+tv.Curve = 0.3
+tv.Scanlines = 0.5
+tv.Enabled = false
+```
+
+У любого шейдера есть `Intensity` (0..1): `tv.Intensity = 0.5` — эффект наполовину. Плавно менять его можно через TweenService.
