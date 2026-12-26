@@ -32,6 +32,7 @@
 | `NovaEngine/assets/icons` | значки редактора |
 | [`docs/GUIDE.md`](docs/GUIDE.md) | как пользоваться редактором |
 | [`docs/SCRIPTING.md`](docs/SCRIPTING.md) | скрипты на Luau и сервисы |
+| [`Examples`](Examples/README.md) | готовые учебные проекты с описанием |
 | [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt) | лицензии сторонних библиотек |
 
 Здесь лежит готовая сборка, без исходного кода.
