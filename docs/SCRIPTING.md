@@ -856,6 +856,40 @@ end)
 walk:GetMarkerReachedSignal("Step"):Connect(function() stepSound:Play() end)
 ```
 
+### Ключи анимации кодом
+
+Работает в редакторе (так анимации делает Claude). В запущенной игре доступно только чтение.
+
+| | |
+| --- | --- |
+| `animation:SetKeyframes(кадры, оси)` | заменяет **все** ключи; `Length` растёт, если последний ключ дальше |
+| `animation:GetKeyframes()` | те же кадры таблицей: можно изменить и вернуть в `SetKeyframes` |
+| `animation:SetMarkers(список)`, `animation:GetMarkers()` | события: `{{Time = 0.2, Name = "Step", Value = ""}}` |
+| `animation.Length` | длина в секундах; менять можно только в редакторе |
+
+Кадр — `{Time = 0.5, Easing = "Linear", Poses = {ИмяДеталиИлиКости = поза}}`. Поза — `CFrame` или
+`{Rotation = Vector3 в градусах, Position = Vector3, Easing = "..."}`. Поза считается от обычного положения детали.
+
+`оси`: `"Bone"` (по умолчанию) — оси самой детали или кости, `"Model"` — оси персонажа: X вбок, Y вверх, Z назад. Для
+костей удобнее `"Model"`, потому что их собственные оси смотрят в разные стороны.
+
+`Easing`: `Linear`, `Smooth`, `Constant`, `EaseIn`, `EaseOut`, `Back`, `Bounce`, `Elastic`, `CubicIn`, `CubicOut`,
+`CubicInOut`, `BounceIn`, `BounceInOut`, `ElasticIn`, `ElasticInOut`.
+
+```lua
+local nod = Instance.new("Animation")
+nod.Name = "Nod"
+nod.Parent = workspace.Character.Animator
+nod.Length = 1
+nod:SetKeyframes({
+	{Time = 0, Poses = {Head = CFrame.new()}},
+	{Time = 0.5, Easing = "Smooth", Poses = {Head = CFrame.Angles(math.rad(-15), 0, 0)}},
+	{Time = 1, Poses = {Head = CFrame.new()}},
+}, "Model")
+```
+
+### Дорожки в игре
+
 Дорожку, запущенную сервером, видит и клиент. Запущенная в `LocalScript` есть только у этого клиента.
 Из дорожек, которые двигают одну деталь, видна та, у которой выше `Priority`. При равном приоритете позже
 запущенная перекрывает запущенные раньше — в меру своей силы. Поэтому переход
