@@ -17,7 +17,7 @@
 | StarterPack | предметы (`Tool`), которые игрок получает при появлении | да |
 | SoundService | звуки, слышные везде одинаково (музыка) | да |
 | EventService | RemoteEvent, RemoteFunction, BindableEvent, BindableFunction | да |
-| StarterPlayer | настройки персонажа и камеры | да |
+| StarterPlayer | настройки персонажа и камеры; скрипты отсюда копируются игроку в `PlayerScripts` | да |
 | LightningService | свет, небо, цветокоррекция | да |
 | TweenService | плавное изменение свойств; движения лежат внутри, можно раскладывать по папкам | да |
 | DataStoreService | сохранения, которые остаются после выхода из игры (в Explorer не показан) | только из Script |
@@ -30,10 +30,30 @@
 | Класс | Где запускается |
 |---|---|
 | Script | внутри Workspace и ServerScriptService (и в `Tool`, лежащем в Backpack), на сервере |
-| LocalScript | внутри LocalScriptService, игрока (`PlayerGui`, `Backpack`) и его персонажа, на клиенте |
+| LocalScript | внутри LocalScriptService, игрока (`PlayerScripts`, `PlayerGui`, `Backpack`) и его персонажа, на клиенте |
 | ModuleScript | не запускается сам; `require(путь)` выполняет его на стороне вызвавшего |
 
-Скрипты в GuiService и StarterPack — шаблоны: они работают только в копиях у игрока.
+Скрипты в StarterPlayer, GuiService и StarterPack — шаблоны: они работают только в копиях у игрока.
+
+### PlayerScripts
+
+Всё, что лежит в `StarterPlayer` (кроме моделей, например `StarterCharacter`), при входе игрока копируется в
+`Player.PlayerScripts`. Это место для управления, камеры и анимаций. Папки и `ModuleScript` копируются тоже:
+`require(script.Parent.Config)` находит соседа в копии. Копии есть только у самого игрока, сервер их не видит.
+
+Скрипт запускается один раз и живёт до выхода игрока, а персонаж может смениться, поэтому берут его так:
+
+```lua
+local player = game:GetService("Players").LocalPlayer
+
+local function setup(character)
+    local humanoid = character:WaitForChild("Humanoid")
+    -- всё, что касается этого персонажа
+end
+
+player.CharacterAdded:Connect(setup)
+if player.Character then setup(player.Character) end
+```
 
 ## Клиент и сервер
 
@@ -158,12 +178,65 @@ end)
 | Объект | Свойства, методы, события |
 |---|---|
 | Humanoid | `WalkSpeed` (6), `JumpPower` (5), `JumpSpeed` (1: во сколько раз быстрее прыжок и падение при той же высоте, 0.2–5), `AutoRotate`, `Jump`, `MoveDirection` и `RootPart` (только чтение), `Move(направление, относительноКамеры)`, `MoveTo(точка)`, `MoveToFinished(дошёл)` |
-| Player | `Character`, `CharacterAdded(персонаж)`, `LoadCharacter()` (только сервер) |
+| Player | `Character`, `StarterCharacter`, `CharacterAdded(персонаж)`, `LoadCharacter()` (только сервер) |
 | Players | `CharacterAutoLoads`, `GetPlayerFromCharacter(модель)` |
-| StarterPlayer | `CharacterWalkSpeed`, `CharacterJumpPower`, `CharacterJumpSpeed`, `CameraMinZoomDistance` (0.5), `CameraMaxZoomDistance` (40), `CharacterAutoLoads` |
+| StarterPlayer | `CharacterWalkSpeed`, `CharacterJumpPower`, `CharacterJumpSpeed`, `CameraMinZoomDistance` (0.5), `CameraMaxZoomDistance` (40), `CharacterAutoLoads`, `CharacterControls`, `CameraControls` |
 
 Единицы — примерно метры, поэтому скорости меньше, чем в Roblox (6 и 5 вместо 16 и 50).
 `MoveTo` сдаётся через 8 секунд: `MoveToFinished` приходит с `false`.
+
+### Встроенное управление и камера: выключить или переписать
+
+Как только у игрока появился `Player.Character`, движок сам даёт ему ходьбу и прыжок (если в модели есть `Humanoid`
+и `HumanoidRootPart`) и ставит за ним камеру. Это включено двумя галочками в `StarterPlayer`:
+
+| Свойство | Что даёт |
+|---|---|
+| `CharacterControls` | WASD, стрелки, пробел, геймпад: ходьба, прыжок, руль машины |
+| `CameraControls` | камера за персонажем: правая кнопка вращает, колесо приближает |
+
+**Выключить.** Снимите галочку. Во время игры то же делает скрипт, например в заставке или меню:
+
+```lua
+local StarterPlayer = game:GetService("StarterPlayer")
+StarterPlayer.CharacterControls = false      -- из LocalScript: только у этого игрока
+task.wait(3)
+StarterPlayer.CharacterControls = true
+```
+
+**Прочитать и поменять.** В свойствах `StarterPlayer` нажмите **Edit as a script: ControlScript** (или `CameraScript`).
+В `LocalScriptService` появится обычный `LocalScript`, который делает то же, что и встроенное, а галочка снимется сама.
+Клавиши, скорость поворота и высота камеры записаны в начале скрипта. Чтобы вернуть встроенное, удалите скрипт
+и поставьте галочку обратно. Если работают оба сразу, в свойствах появится предупреждение.
+
+Без `CameraControls` камеру не двигает никто, кроме ваших скриптов, даже если персонажа нет.
+`part.LocalTransparencyModifier` (от 0 до 1, только из `LocalScript`) прячет деталь лишь у этого игрока: так `CameraScript`
+убирает своё тело в виде от первого лица.
+
+### Кем игрок возродится: Player.StarterCharacter
+
+У каждого игрока есть свойство-ссылка `StarterCharacter`: модель, копией которой он появляется после смерти, при
+падении за край мира и по `LoadCharacter()`. Задаёт его серверный `Script` (или вы в Properties игрока во время игры).
+
+| `Player.StarterCharacter` | `StarterCharacter` в `StarterPlayer` | Кто появится после смерти |
+|---|---|---|
+| задана | есть или нет | модель игрока |
+| пусто | есть, `CharacterAutoLoads` включён | общая модель из `StarterPlayer` |
+| пусто | нет | никто |
+
+```lua
+local Players = game:GetService("Players")
+local characters = game:GetService("ReplicatedStorage"):WaitForChild("Characters")
+
+Players.PlayerAdded:Connect(function(player)
+    player.StarterCharacter = characters.Cat
+    player:LoadCharacter()                      -- первое появление; дальше после смерти само
+end)
+```
+
+Модель хранится в объекте `ObjectValue`? Тогда `player.StarterCharacter = value.Value`. Время до появления — `RespawnTime`.
+В модели нужен `HumanoidRootPart` (или `PrimaryPart`). Игрок появляется на `SpawnLocation`, а `WalkSpeed` и `JumpPower`
+берутся из `Humanoid` самой модели, а не из `StarterPlayer`.
 
 ### Здоровье, смерть и возрождение
 
@@ -323,7 +396,7 @@ camera.CFrame = CFrame.new(0, 10, 20) * CFrame.Angles(math.rad(-25), 0, 0)
 
 `gameProcessed` равно `true`, если ввод забрал интерфейс (в редакторе: панель или поле ввода).
 Клавиши называются по их месту на клавиатуре, поэтому русская раскладка не мешает.
-Пока есть персонаж, WASD, стрелки и пробел двигают его; без персонажа WASD (и Q/E с правой кнопкой мыши)
+Пока есть персонаж, WASD, стрелки и пробел двигают его (выключается в `StarterPlayer.CharacterControls`); без персонажа WASD (и Q/E с правой кнопкой мыши)
 занимает свободная камера. В плеере Esc закрывает игру. Скрипт эти клавиши получает в любом случае.
 
 LocalScript в LocalScriptService:
@@ -827,7 +900,7 @@ runService.Heartbeat:Connect(function()
 end)
 ```
 
-**Перерождение** делается вручную: серверный скрипт клонирует модель заново и назначает `player.Character`,
+**Перерождение.** Проще всего задать `player.StarterCharacter`. Или вручную: серверный скрипт клонирует модель заново и назначает `player.Character`,
 а клиентский подписывается на `player.CharacterAdded` и настраивает управление для новой модели.
 
 ## Анимации: Animator

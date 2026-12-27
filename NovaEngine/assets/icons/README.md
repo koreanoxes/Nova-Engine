@@ -8,7 +8,7 @@
 - `classes/` - значки объектов в Explorer, меню вставки, вкладках и Properties. Имя файла = имя класса:
   `Part.png`, `Model.png`, `Script.png`, `LocalScript.png`, `Workspace.png` и так далее.
 - `toolbar/` - кнопки верхней панели: `new`, `open`, `save`, `save_as`, `select`, `move`, `rotate`, `scale`,
-  `part`, `model`, `terrain`, `light`, `ui`, `play`, `pause`, `stop`, `settings`, `build`, `snap`, `preview`.
+  `part`, `model`, `terrain`, `light`, `ui`, `play`, `pause`, `stop`, `settings`, `build`, `snap`, `preview`, `show_ui`, `show_shaders`.
   Файл с окончанием `_active` показывается, когда кнопка включена. Если его нет, берётся обычный.
 - `ui/` - мелкие значки панелей: `logo`, `search`, `close`, `add`, `copy`, `info`, `warn`, `error`, `sun`; редактор интерфейса:
   `eye`, `eye_off`, `lock`, `unlock`, `align_*`, `spread_h`, `spread_v`, `forward`, `backward`, `group`, `fill`, `layers`, `templates`.
