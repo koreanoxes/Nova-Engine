@@ -1,20 +1,30 @@
 {
- "version": "1.1.0",
- "commit": "3f06754317418286660406bf99994fd501ebadb6",
+ "version": "1.2.0",
+ "commit": "f537e216cbb126c5dd8dde3acdcc1b341b472b58",
  "notes": {
-  "ru": "• Team Test: играйте в свой проект вместе с друзьями из Team Create или в 2-4 окнах на одном компьютере\n• Обновления: редактор сам находит новую версию и ставит её по вашему нажатию\n• Можно вернуться к прежней версии: Settings → Обновления",
-  "en": "• Team Test: play your project with Team Create friends or in 2-4 windows on one computer\n• Updates: the editor finds a new version and installs it when you click\n• You can go back to the previous version: Settings → Updates"
+  "ru": "• Claude прямо в редакторе (MCP): строит, пишет скрипты, делает анимации и сам проверяет их в открытом проекте. Включается в Settings → Claude\n• Кости двигаются мышью: щёлкните кость на модели и крутите её кольцами или тяните стрелками\n• Окно анимаций: в списке только анимации выбранной модели, по именам\n• Luau: Animation:SetKeyframes и GetKeyframes, CFrame.Angles",
+  "en": "• Claude right in the editor (MCP): it builds, writes scripts, makes animations and tests them in the open project. Turn it on in Settings → Claude\n• Move bones with the mouse: click a bone on the model, then turn it with the rings or drag the arrows\n• Animation Editor: the list shows only the animations of the selected model, by name\n• Luau: Animation:SetKeyframes and GetKeyframes, CFrame.Angles"
  },
  "files": [
   {
    "path": "NovaEngine.exe",
-   "sha256": "d910efbad3e1350bb7dc1338e29f23b9216ae60ad2661674f7dbf2d58ccab40b",
-   "size": 5986304
+   "sha256": "d8359adc3f88efce721f22a400329830a882f39f0a55bffe59846ffad74ac082",
+   "size": 6349312
   },
   {
    "path": "NovaPlayer.exe",
-   "sha256": "785d47df235210447441f6cd2aafd18d9bd7195474878909615db8551c99d142",
-   "size": 3222016
+   "sha256": "a7d124eb1745da55179946c761f1a18c2049d5211b845652b0290d8ca8d28026",
+   "size": 3258880
+  },
+  {
+   "path": "assets/docs/GUIDE.md",
+   "sha256": "ad0eadac4291979419a8fbfdd6f54da06e506bcc7cbb7ce86497bb2f0549b892",
+   "size": 67927
+  },
+  {
+   "path": "assets/docs/SCRIPTING.md",
+   "sha256": "f807f2e0702816b549f9ec65741a0b241fa562581de93310dd50fe49e0da0c42",
+   "size": 76688
   },
   {
    "path": "assets/icons/README.md",
@@ -830,6 +840,11 @@
    "path": "assets/icons/ui/backward.png",
    "sha256": "b4327390c7a4f9a15ec099bd1c43d74074bce83b56ae1fc561f5ecd28e819fff",
    "size": 594
+  },
+  {
+   "path": "assets/icons/ui/claude.png",
+   "sha256": "52fb19ebca4544782073dc6e8058181c6c070355600171e64470dc1b9a4c439d",
+   "size": 1597
   },
   {
    "path": "assets/icons/ui/close.png",
