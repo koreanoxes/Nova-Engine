@@ -1,25 +1,25 @@
 {
- "version": "1.3.0",
- "commit": "6e55699523a072f893402131c4664dc37c005df2",
+ "version": "1.4.0",
+ "commit": "0cc57b09e1c64e453eb9b2562bfb8f8bca66dd19",
  "notes": {
-  "ru": "• Исправлено: на некоторых видеокартах движок и собранные игры не запускались из-за ошибки шейдера («overloaded functions must have the same return type»). Соберите свои игры заново\n• Модели прилипают друг к другу не только гранями, но и рёбрами и углами\n• StarterPlayer: скрипты отсюда попадают игроку в Player.PlayerScripts\n• Встроенное управление и камеру можно выключить (CharacterControls, CameraControls) или одной кнопкой получить их скриптами и переписать\n• Player.StarterCharacter: своя модель персонажа для каждого игрока\n• Новый Explorer, своя верхняя полоса окна, кнопки скрытия интерфейса и шейдеров в редакторе\n• Клавиши 1-4 переключают инструменты и с зажатой правой кнопкой мыши",
-  "en": "• Fixed: on some graphics cards the engine and built games did not start because of a shader error (\"overloaded functions must have the same return type\"). Please build your games again\n• Models snap to each other by edges and corners, not only by faces\n• StarterPlayer: scripts placed here go to the player's Player.PlayerScripts\n• The built-in controls and camera can be turned off (CharacterControls, CameraControls), or turned into scripts with one button and rewritten\n• Player.StarterCharacter: a separate character model for each player\n• New Explorer, custom window title bar, buttons that hide the interface and shaders in the editor\n• Keys 1-4 switch tools while the right mouse button is held"
+  "ru": "• Ctrl+C и Ctrl+V работают между проектами и между окнами редактора: вместе с объектами переносятся скрипты, анимации, модели, картинки и звуки\n• Claude (MCP) и сам редактор больше не открывают чёрное окно консоли\n• Окно отладки: консоль с сообщениями движка включается в View → Окно отладки (консоль)",
+  "en": "• Ctrl+C and Ctrl+V work between projects and between editor windows: scripts, animations, models, images and sounds come along\n• Claude (MCP) and the editor no longer open a black console window\n• Debug window: a console with engine messages, turned on in View → Debug console window"
  },
  "files": [
   {
    "path": "NovaEngine.exe",
-   "sha256": "21dd8c65c9ffbc0921b762a9bcd7b8977c999e9448ac167f5eb4a224bb83e426",
-   "size": 6393856
+   "sha256": "941a14999592b793c93df69a200b526eb10a9b37dcc2621373be73fadcf859ec",
+   "size": 6411264
   },
   {
    "path": "NovaPlayer.exe",
-   "sha256": "d1691ad028c29ab7197cd0cda9c5a27cbc67b2cbbf89cbfb1d911cbda793256f",
+   "sha256": "c473d39822f7461f6f1c54a8bfdf440acb7bebbf16d85479dcf213998db32331",
    "size": 3264512
   },
   {
    "path": "assets/docs/GUIDE.md",
-   "sha256": "fbd36d5dfb57ac857426ab7bff5a87813d69ca40567d1b027ae2dd19d50811d3",
-   "size": 70848
+   "sha256": "9b3d4fe703e4712e8a8245dd85c7fa38b0e9738cb9dcac95f89d3f317771c270",
+   "size": 71972
   },
   {
    "path": "assets/docs/SCRIPTING.md",
