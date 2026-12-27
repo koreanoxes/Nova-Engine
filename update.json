@@ -1,15 +1,15 @@
 {
- "version": "1.4.0",
- "commit": "0cc57b09e1c64e453eb9b2562bfb8f8bca66dd19",
+ "version": "1.5.0",
+ "commit": "15cca75e3a87beec7e0936f6db0db9d81dc33a14",
  "notes": {
-  "ru": "• Ctrl+C и Ctrl+V работают между проектами и между окнами редактора: вместе с объектами переносятся скрипты, анимации, модели, картинки и звуки\n• Claude (MCP) и сам редактор больше не открывают чёрное окно консоли\n• Окно отладки: консоль с сообщениями движка включается в View → Окно отладки (консоль)",
-  "en": "• Ctrl+C and Ctrl+V work between projects and between editor windows: scripts, animations, models, images and sounds come along\n• Claude (MCP) and the editor no longer open a black console window\n• Debug window: a console with engine messages, turned on in View → Debug console window"
+  "ru": "• У кнопки Part на верхней панели есть стрелка: в её меню Part или Mesh. Кнопка запоминает последний выбор, и после Mesh следующие щелчки создают меши",
+  "en": "• The Part button on the top bar has an arrow with a menu: Part or Mesh. The button remembers the last choice, so after Mesh the next clicks create meshes"
  },
  "files": [
   {
    "path": "NovaEngine.exe",
-   "sha256": "941a14999592b793c93df69a200b526eb10a9b37dcc2621373be73fadcf859ec",
-   "size": 6411264
+   "sha256": "3a39656d079cbc74b50fc718b4ae4960dd34e018572266f47ef9229922612bc9",
+   "size": 6416384
   },
   {
    "path": "NovaPlayer.exe",
@@ -18,8 +18,8 @@
   },
   {
    "path": "assets/docs/GUIDE.md",
-   "sha256": "9b3d4fe703e4712e8a8245dd85c7fa38b0e9738cb9dcac95f89d3f317771c270",
-   "size": 71972
+   "sha256": "0075ee734fbcfa1a959afb679abeb275c56b3acb4c4a124b1d7541faba478820",
+   "size": 72541
   },
   {
    "path": "assets/docs/SCRIPTING.md",
@@ -28,8 +28,8 @@
   },
   {
    "path": "assets/icons/README.md",
-   "sha256": "1870bc521f92788b1f924cbd6d5b362861bea34d463c51593aae4ccd959c17a3",
-   "size": 1868
+   "sha256": "a794004db202a62623205619f3afcaf876f46342b5c606aec165c6aa2e27b36a",
+   "size": 1876
   },
   {
    "path": "assets/icons/classes/AlignOrientation.png",
@@ -655,6 +655,11 @@
    "path": "assets/icons/toolbar/light.png",
    "sha256": "44f877feced07b7caed783ac1c322015453dae0e63601aa5cdb8a52fc4c3b7df",
    "size": 676
+  },
+  {
+   "path": "assets/icons/toolbar/mesh.png",
+   "sha256": "ee5f67147f42e8c9d4bbef95ebc746f9cd60c5bfa34482dd1f5e906f0c375a1c",
+   "size": 1160
   },
   {
    "path": "assets/icons/toolbar/model.png",
