@@ -1,35 +1,35 @@
 {
- "version": "1.2.0",
- "commit": "f537e216cbb126c5dd8dde3acdcc1b341b472b58",
+ "version": "1.3.0",
+ "commit": "6e55699523a072f893402131c4664dc37c005df2",
  "notes": {
-  "ru": "• Claude прямо в редакторе (MCP): строит, пишет скрипты, делает анимации и сам проверяет их в открытом проекте. Включается в Settings → Claude\n• Кости двигаются мышью: щёлкните кость на модели и крутите её кольцами или тяните стрелками\n• Окно анимаций: в списке только анимации выбранной модели, по именам\n• Luau: Animation:SetKeyframes и GetKeyframes, CFrame.Angles",
-  "en": "• Claude right in the editor (MCP): it builds, writes scripts, makes animations and tests them in the open project. Turn it on in Settings → Claude\n• Move bones with the mouse: click a bone on the model, then turn it with the rings or drag the arrows\n• Animation Editor: the list shows only the animations of the selected model, by name\n• Luau: Animation:SetKeyframes and GetKeyframes, CFrame.Angles"
+  "ru": "• Исправлено: на некоторых видеокартах движок и собранные игры не запускались из-за ошибки шейдера («overloaded functions must have the same return type»). Соберите свои игры заново\n• Модели прилипают друг к другу не только гранями, но и рёбрами и углами\n• StarterPlayer: скрипты отсюда попадают игроку в Player.PlayerScripts\n• Встроенное управление и камеру можно выключить (CharacterControls, CameraControls) или одной кнопкой получить их скриптами и переписать\n• Player.StarterCharacter: своя модель персонажа для каждого игрока\n• Новый Explorer, своя верхняя полоса окна, кнопки скрытия интерфейса и шейдеров в редакторе\n• Клавиши 1-4 переключают инструменты и с зажатой правой кнопкой мыши",
+  "en": "• Fixed: on some graphics cards the engine and built games did not start because of a shader error (\"overloaded functions must have the same return type\"). Please build your games again\n• Models snap to each other by edges and corners, not only by faces\n• StarterPlayer: scripts placed here go to the player's Player.PlayerScripts\n• The built-in controls and camera can be turned off (CharacterControls, CameraControls), or turned into scripts with one button and rewritten\n• Player.StarterCharacter: a separate character model for each player\n• New Explorer, custom window title bar, buttons that hide the interface and shaders in the editor\n• Keys 1-4 switch tools while the right mouse button is held"
  },
  "files": [
   {
    "path": "NovaEngine.exe",
-   "sha256": "d8359adc3f88efce721f22a400329830a882f39f0a55bffe59846ffad74ac082",
-   "size": 6349312
+   "sha256": "21dd8c65c9ffbc0921b762a9bcd7b8977c999e9448ac167f5eb4a224bb83e426",
+   "size": 6393856
   },
   {
    "path": "NovaPlayer.exe",
-   "sha256": "a7d124eb1745da55179946c761f1a18c2049d5211b845652b0290d8ca8d28026",
-   "size": 3258880
+   "sha256": "d1691ad028c29ab7197cd0cda9c5a27cbc67b2cbbf89cbfb1d911cbda793256f",
+   "size": 3264512
   },
   {
    "path": "assets/docs/GUIDE.md",
-   "sha256": "ad0eadac4291979419a8fbfdd6f54da06e506bcc7cbb7ce86497bb2f0549b892",
-   "size": 67927
+   "sha256": "fbd36d5dfb57ac857426ab7bff5a87813d69ca40567d1b027ae2dd19d50811d3",
+   "size": 70848
   },
   {
    "path": "assets/docs/SCRIPTING.md",
-   "sha256": "f807f2e0702816b549f9ec65741a0b241fa562581de93310dd50fe49e0da0c42",
-   "size": 76688
+   "sha256": "c0210ee13d60f93d3d554318434316ed72a2dc733ca54fd017bc056c725f20d3",
+   "size": 81839
   },
   {
    "path": "assets/icons/README.md",
-   "sha256": "f5f48b847a41efb81d8deb154bc6813e667a10a9f2395f77e880c85d5eba7d5e",
-   "size": 1841
+   "sha256": "1870bc521f92788b1f924cbd6d5b362861bea34d463c51593aae4ccd959c17a3",
+   "size": 1868
   },
   {
    "path": "assets/icons/classes/AlignOrientation.png",
@@ -365,6 +365,11 @@
    "path": "assets/icons/classes/PlayerGui.png",
    "sha256": "6608fd5eadc07b3681b7a5c525755f218240369a373d8083f4f43906df7450f1",
    "size": 371
+  },
+  {
+   "path": "assets/icons/classes/PlayerScripts.png",
+   "sha256": "1525bce23e30ae5c6441411c606d859c9e5ff6e864667efa275cbaf1c8372edf",
+   "size": 433
   },
   {
    "path": "assets/icons/classes/Players.png",
@@ -745,6 +750,26 @@
    "path": "assets/icons/toolbar/settings.png",
    "sha256": "b0c42b49349105ec06a0a96930c3f1e6a0381b73e1f917f8363bdaecfe65fb9d",
    "size": 451
+  },
+  {
+   "path": "assets/icons/toolbar/show_shaders.png",
+   "sha256": "78993e4345a39cecb0e0443a7e2ea887bb4d2be11a8544e88e885e037c13e9e5",
+   "size": 472
+  },
+  {
+   "path": "assets/icons/toolbar/show_shaders_active.png",
+   "sha256": "012fef49fe167dbc6b0100af331297720df17a047f36abc49ed0240c2fbcb726",
+   "size": 483
+  },
+  {
+   "path": "assets/icons/toolbar/show_ui.png",
+   "sha256": "06d6c38f990209d2f113a611dac2be7f3f37ac5c33a4f11165c61dcb49509a45",
+   "size": 338
+  },
+  {
+   "path": "assets/icons/toolbar/show_ui_active.png",
+   "sha256": "6c3dfbe8267d0a96acd6b8c4362de5e9f132429facb18c6db179103d4ba9010a",
+   "size": 478
   },
   {
    "path": "assets/icons/toolbar/snap.png",
