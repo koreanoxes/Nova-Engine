@@ -28,7 +28,7 @@
 | Папка или файл | Что это |
 | --- | --- |
 | `NovaEngine/NovaEngine.exe` | редактор |
-| `NovaEngine/NovaPlayer.exe` | плеер: из него редактор делает собранную игру, не удаляйте его |
+| `NovaEngine/assets/player` | плеер: из него редактор делает собранную игру, не удаляйте его |
 | `NovaEngine/assets/icons` | значки редактора |
 | [`docs/GUIDE.md`](docs/GUIDE.md) | как пользоваться редактором |
 | [`docs/SCRIPTING.md`](docs/SCRIPTING.md) | скрипты на Luau и сервисы |
