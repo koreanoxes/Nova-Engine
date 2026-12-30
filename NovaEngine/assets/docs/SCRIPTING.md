@@ -129,7 +129,8 @@ remote.OnServerEvent:Connect(function(player, ...) end)  -- player - кто от
 Присвоение `CFrame` двигает всю сварную сборку, `Position` и `Orientation` — только эту деталь.
 
 **Другие объекты:** Model (`PrimaryPart`, `WorldPivot`, `MoveTo`, `PivotTo`), WeldConstraint (`Part0`, `Part1`,
-`Enabled`), скрипты (`Enabled`, `Disabled`), SurfaceAppearance (`Color`, `Roughness`, `Metalness`, карты).
+`Enabled`), скрипты (`Enabled`, `Disabled`), SurfaceAppearance (`Color`, `Roughness`, `Metalness`, `NormalStrength`, карты,
+`UVOffset` и `UVScale` — `Vector2`).
 
 **LightningService:** `Ambient`, `Brightness`, `SunDirection`, `SkyColor`, `ExposureCompensation`, `Contrast`,
 `Saturation`, `TintColor`, `SunColor`, `HorizonColor`, `FogDensity`, `GlobalShadows`, `ShadowSoftness`,
@@ -248,6 +249,7 @@ end)
 | `Humanoid.HealthChanged(здоровье)`, `Humanoid.Died` | события |
 | `Players.RespawnTime` (есть и в `StarterPlayer`) | через сколько секунд после смерти персонаж появится снова |
 
+Своей полоски здоровья движок не рисует: готовая есть в редакторе интерфейса → **Готовое**.
 Здоровье меняйте в `Script` (на сервере). Шип, который ранит (`Script` внутри детали):
 
 ```lua
@@ -631,6 +633,20 @@ bone.Orientation = Vector3.new(0, 0, 30)   -- меш согнётся в это�
 детали, `WorldPosition`, `WorldOrientation`, `WorldCFrame` — в мире. У выбранного Attachment в окне сцены
 видны его оси.
 
+`Attachment` внутри `Bone` задан относительно кости и едет за ней в анимации: `WorldPosition`, `WorldOrientation` и
+`WorldCFrame` учитывают позу и на сервере, и в LocalScript. Предмет в руке или клешне:
+
+```lua
+local point = workspace.Crab.Body:FindFirstChild("ClawRight", true)
+item.Anchored = true
+game:GetService("RunService").Heartbeat:Connect(function()
+    item.CFrame = point.WorldCFrame
+end)
+```
+
+`AlignPosition` и другие объекты движения тоже учитывают позу. Соединения из раздела Joints (петли, верёвки, пружины)
+считают кость стоящей в обычном положении. `WorldCFrame` самой `Bone` — тоже обычное положение, без анимации.
+
 Объекты движения нового вида действуют на деталь, на которой лежит `Attachment0`, и работают, только пока
 они в Workspace. Их вставляют из категории «Крепления и силы»; `Attachment0` и `Attachment1` назначаются в
 Properties или щелчком по Attachment (или по детали, у которой он есть) в дереве.
@@ -960,6 +976,30 @@ nod:SetKeyframes({
 	{Time = 1, Poses = {Head = CFrame.new()}},
 }, "Model")
 ```
+
+### Кадры текстуры
+
+Картинка с кадрами сеткой, например 4 × 4. `UVScale` показывает один кадр, `UVOffset` выбирает какой (`0, 0` — левый нижний):
+
+```lua
+local face = workspace.Character.Mouth.SurfaceAppearance
+face.UVScale = Vector2.new(1 / 4, 1 / 4)
+
+local function show(column, row) -- столбец слева, ряд сверху, оба с нуля
+	face.UVOffset = Vector2.new(column / 4, (3 - row) / 4)
+end
+show(2, 0)
+```
+
+Кадры в самой анимации — дорожки `frames` в поле `anim` (окно анимаций или `set_object` в MCP). `part` — имя детали,
+`surface` — имя её `SurfaceAppearance` (можно не писать), `t` — секунды, `uv` — `UVOffset`:
+
+```json
+{"anim": {"frames": [{"part": "Mouth", "keys": [{"t": 0, "uv": [0, 0.75]}, {"t": 0.4, "uv": [0.25, 0.75]}]}]}}
+```
+
+`frames` заменяется целиком, обычные дорожки при этом остаются. `SetKeyframes` кадры не трогает, `GetKeyframes` их не показывает.
+Кадр, поставленный скриптом, виден, пока его не перекрыла анимация; скрипт читает значение без анимации.
 
 ### Дорожки в игре
 
