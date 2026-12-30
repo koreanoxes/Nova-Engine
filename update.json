@@ -1,25 +1,25 @@
 {
- "version": "1.6.0",
- "commit": "defcccea3dc1b9ca29bc47061c298802d9692671",
+ "version": "1.7.0",
+ "commit": "316f4f52065a4e507fbdd1a3d512655763aff844",
  "notes": {
-  "ru": "• Внизу редактора появилась командная строка: можно выполнить Luau прямо над сценой, например удалить все Highlight; отменяется одним Ctrl+Z\n• Магнит держит только ту грань, на которую наведён курсор: между двумя моделями теперь можно двигать свободно, а с Alt он не работает совсем\n• Стрелка Y ровно останавливает объект на полу\n• Создание и вставка сразу во все выбранные объекты, меню «Hierarchy»: развернуть, свернуть, выбрать похожие\n• Выделение рамкой: потяните левой кнопкой мыши\n• Ctrl в редакторе замедляет камеру; Ctrl+W больше не создаёт сварку\n• Текстуры SurfaceAppearance выбираются щелчком по объекту, как значение ObjectValue\n• Исправлена обводка на объектах с шейдерами и синяя обводка от воды\n• Значок у программы; NovaPlayer.exe переехал в assets\\player",
-  "en": "• Command bar at the bottom of the editor: run Luau on the scene, for example to delete every Highlight; one Ctrl+Z undoes it\n• The magnet only holds the face under the cursor, so you can move freely between two models; hold Alt to turn it off\n• The Y arrow stops an object exactly on the floor\n• Create and paste into all selected objects at once, and a Hierarchy menu: expand, collapse, select similar\n• Box selection: drag with the left mouse button\n• Ctrl slows the editor camera; Ctrl+W no longer creates a weld\n• SurfaceAppearance textures can be picked by clicking an object, like an ObjectValue value\n• Fixed outlines on objects with shaders and the blue outline caused by water\n• Program icon; NovaPlayer.exe moved to assets\\player"
+  "ru": "• Колесо мыши приближает и отдаляет камеру в редакторе, F подлетает к выбранному объекту\n• Пока крутишь камеру правой кнопкой, курсор стоит на месте\n• F5 запускает и останавливает игру\n• Стрелки перемещения стоят в середине модели, а не в начале координат\n• Attachment двигается и поворачивается инструментами, как обычная деталь\n• Attachment можно приварить к кости (строка Bone в свойствах или перетащить на кость): он едет за ней в любой анимации, WorldCFrame это учитывает\n• В анимации можно менять кадры текстуры (UVOffset)\n• SurfaceAppearance: AlphaMode = Transparency для плавной прозрачности; в скриптах доступны UVOffset, UVScale и NormalStrength\n• Шейдер Pixelate: размер пикселей вдали (FarScale, FarDistance)\n• Убраны встроенная полоска здоровья и подсказка про Esc. Свою полоску можно взять в редакторе интерфейса, раздел «Готовое»",
+  "en": "• The mouse wheel zooms the editor camera, F flies to the selected object\n• The cursor stays in place while you turn the camera with the right button\n• F5 starts and stops the game\n• Move arrows are in the middle of a model instead of at its origin\n• Attachments can be moved and rotated with the tools, like a part\n• An Attachment can be attached to a bone (the Bone row in Properties, or drag it onto the bone): it follows the bone in every animation, and WorldCFrame takes it into account\n• Animations can switch texture frames (UVOffset)\n• SurfaceAppearance: AlphaMode = Transparency for smooth transparency; UVOffset, UVScale and NormalStrength are available in scripts\n• Pixelate shader: pixel size in the distance (FarScale, FarDistance)\n• Removed the built-in health bar and the Esc hint. A health bar of your own is among the ready-made items of the interface editor"
  },
  "files": [
   {
    "path": "NovaEngine.exe",
-   "sha256": "ab3a7e023594378ca65d7a07e4f4ec686b5168173b1ef42b0aba07627a231299",
-   "size": 6495232
+   "sha256": "bb93e197cb64934e7a0df1f4afd1cb44918138ce071a3a845997362706b9286c",
+   "size": 6563328
   },
   {
    "path": "assets/docs/GUIDE.md",
-   "sha256": "6e60643d95e867d4eaab57d240a4bab6204c9eaed5df380fb41cf8207e7ac51c",
-   "size": 77146
+   "sha256": "26b93b7a2525f1dae428cc1403f763d3d2ca6953a1dd32892d0fada826082554",
+   "size": 82188
   },
   {
    "path": "assets/docs/SCRIPTING.md",
-   "sha256": "c0210ee13d60f93d3d554318434316ed72a2dc733ca54fd017bc056c725f20d3",
-   "size": 81839
+   "sha256": "8d0a724363862482e2c0fd50d76ab567bcb10bb746d7d60125e86a17ff3326d3",
+   "size": 84282
   },
   {
    "path": "assets/icons/README.md",
@@ -983,8 +983,8 @@
   },
   {
    "path": "assets/player/NovaPlayer.exe",
-   "sha256": "ab901f38098ca815b6116b47fbfd55633f92f4e81650a19033f9496534901886",
-   "size": 3269632
+   "sha256": "330be63df1d14e183f3b644e56cea8649e65ec72628af49b56774250777a857f",
+   "size": 3313664
   },
   {
    "path": "assets/player/glfw3.dll",
