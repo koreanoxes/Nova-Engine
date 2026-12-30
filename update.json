@@ -1,20 +1,20 @@
 {
- "version": "1.7.0",
- "commit": "316f4f52065a4e507fbdd1a3d512655763aff844",
+ "version": "1.7.1",
+ "commit": "3f0969d7fc3445c2444971626a63092403ad4488",
  "notes": {
-  "ru": "• Колесо мыши приближает и отдаляет камеру в редакторе, F подлетает к выбранному объекту\n• Пока крутишь камеру правой кнопкой, курсор стоит на месте\n• F5 запускает и останавливает игру\n• Стрелки перемещения стоят в середине модели, а не в начале координат\n• Attachment двигается и поворачивается инструментами, как обычная деталь\n• Attachment можно приварить к кости (строка Bone в свойствах или перетащить на кость): он едет за ней в любой анимации, WorldCFrame это учитывает\n• В анимации можно менять кадры текстуры (UVOffset)\n• SurfaceAppearance: AlphaMode = Transparency для плавной прозрачности; в скриптах доступны UVOffset, UVScale и NormalStrength\n• Шейдер Pixelate: размер пикселей вдали (FarScale, FarDistance)\n• Убраны встроенная полоска здоровья и подсказка про Esc. Свою полоску можно взять в редакторе интерфейса, раздел «Готовое»",
-  "en": "• The mouse wheel zooms the editor camera, F flies to the selected object\n• The cursor stays in place while you turn the camera with the right button\n• F5 starts and stops the game\n• Move arrows are in the middle of a model instead of at its origin\n• Attachments can be moved and rotated with the tools, like a part\n• An Attachment can be attached to a bone (the Bone row in Properties, or drag it onto the bone): it follows the bone in every animation, and WorldCFrame takes it into account\n• Animations can switch texture frames (UVOffset)\n• SurfaceAppearance: AlphaMode = Transparency for smooth transparency; UVOffset, UVScale and NormalStrength are available in scripts\n• Pixelate shader: pixel size in the distance (FarScale, FarDistance)\n• Removed the built-in health bar and the Esc hint. A health bar of your own is among the ready-made items of the interface editor"
+  "ru": "• Игра по сети: другие игроки бегут и прыгают плавно, без рывков и скачков, даже по плохому Wi-Fi\n• Анимации и прыжки других игроков показываются вместе с их движением\n• Обновите редактор на всех компьютерах, которые играют вместе",
+  "en": "• Multiplayer: other players run and jump smoothly, without jerks and teleporting, even on bad Wi-Fi\n• Animations and jumps of other players are shown together with their movement\n• Update the editor on every computer that plays together"
  },
  "files": [
   {
    "path": "NovaEngine.exe",
-   "sha256": "bb93e197cb64934e7a0df1f4afd1cb44918138ce071a3a845997362706b9286c",
-   "size": 6563328
+   "sha256": "0ef50a1ff54db16a5546d5417a9bcb20a9b3f856e47811553f0ae25611e8087f",
+   "size": 6576128
   },
   {
    "path": "assets/docs/GUIDE.md",
-   "sha256": "26b93b7a2525f1dae428cc1403f763d3d2ca6953a1dd32892d0fada826082554",
-   "size": 82188
+   "sha256": "1f7c1e0462bac22ccee1474856148a7ec5e88839a7bb2e5dbb55ab415d38ce11",
+   "size": 82347
   },
   {
    "path": "assets/docs/SCRIPTING.md",
@@ -983,8 +983,8 @@
   },
   {
    "path": "assets/player/NovaPlayer.exe",
-   "sha256": "330be63df1d14e183f3b644e56cea8649e65ec72628af49b56774250777a857f",
-   "size": 3313664
+   "sha256": "aebc8dd498f1a1207079121ee5395244b6cb19cd0964d87e1b07d79b6cecf2b9",
+   "size": 3326976
   },
   {
    "path": "assets/player/glfw3.dll",
